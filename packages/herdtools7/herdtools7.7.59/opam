@@ -11,6 +11,22 @@ doc: "https://diy.inria.fr/doc/index.html"
 dev-repo: "git+https://github.com/herd/herdtools7.git"
 license: "CECILL-B"
 build: [
+  ["cp"
+    "%{herdtools7-asl-pseudocode:share}%/ISA_A64_xml_A_profile-2026-06.tar.gz"
+    "%{herdtools7-asl-pseudocode:share}%/SysReg_xml_A_profile_FAT-2026-06.tar.gz"
+    "%{herdtools7-asl-pseudocode:share}%/AARCHMRS_A_profile_FAT-2026-06.tar.gz"
+    "herd/libdir/asl-pseudocode/"
+  ] {herdtools7-asl-pseudocode:installed}
+  [make "asl-pseudocode" "J=%{jobs}%"
+    "ISA_A64_SHA256=63a01a1696483bbe2edfef9e0f0cd053d6c1c619ec0587876cb7a60bb344f354"
+    "SYSREGS_SHA256=a2c13d741e608272db0cba36d651ac0401a3905ff70c2166f7b337c2274bf0e9"
+    "FEATURES_SHA256=c9a187b6a0da7674f1628bb10d0987ac3e83dffddab4f3aea92790b7b057fc67"
+  ] {herdtools7-asl-pseudocode:installed}
+  ["rm"
+    "herd/libdir/asl-pseudocode/ISA_A64_xml_A_profile-2026-06.tar.gz"
+    "herd/libdir/asl-pseudocode/SysReg_xml_A_profile_FAT-2026-06.tar.gz"
+    "herd/libdir/asl-pseudocode/AARCHMRS_A_profile_FAT-2026-06.tar.gz"
+  ] {herdtools7-asl-pseudocode:installed}
   [make "build-release" "PREFIX=%{prefix}%" "J=%{jobs}%"]
 ]
 install: [make "install-herdtools" "PREFIX=%{prefix}%"]
@@ -26,6 +42,7 @@ depends: [
   "conf-python-3" {>= "9.0.0" & with-test}
   "conf-gcc" {with-test}
 ]
+depopts: ["herdtools7-asl-pseudocode" {= "2026.06"}]
 conflicts: ["ocaml-option-bytecode-only"]
 available: os-distribution != "msys2"
 url {
