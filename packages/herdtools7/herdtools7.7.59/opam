@@ -1,0 +1,34 @@
+opam-version: "2.0"
+synopsis: "The herdtools suite for simulating and studying weak memory models"
+maintainer: "Luc Maranget <Luc.Maranget@inria.fr>"
+authors: [
+  "Luc Maranget <Luc.Maranget@inria.fr>"
+  "Jade Alglave <j.alglave@ucl.ac.uk>"
+]
+homepage: "https://diy.inria.fr/"
+bug-reports: "https://github.com/herd/herdtools7/issues/"
+doc: "https://diy.inria.fr/doc/index.html"
+dev-repo: "git+https://github.com/herd/herdtools7.git"
+license: "CECILL-B"
+build: [
+  [make "build-release" "PREFIX=%{prefix}%" "J=%{jobs}%"]
+]
+install: [make "install-herdtools" "PREFIX=%{prefix}%"]
+# @todo Add "build-doc" field
+# @todo Add "build-test" field
+depends: [
+  "ocaml" {>= "4.14.0"}
+  "dune"  {>= "3.14.0" }
+  "menhir" {>= "20231231"}
+  "zarith" {>= "1.13"}
+  "conf-which"
+  "logs"
+  "conf-python-3" {>= "9.0.0" & with-test}
+  "conf-gcc" {with-test}
+]
+conflicts: ["ocaml-option-bytecode-only"]
+available: os-distribution != "msys2"
+url {
+  src: "https://github.com/herd/herdtools7/archive/refs/tags/7.59.tar.gz"
+  checksum: "sha256=b66037448dbab4e63499e63ca73db0e7697b6aebd9bd1077174d887daa148626"
+}
