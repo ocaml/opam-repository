@@ -1,0 +1,49 @@
+opam-version: "2.0"
+synopsis: "Debug logs for selected functions and let-bindings"
+description:
+  "Formatted logs of let-bound values, function arguments and results; `if` and `match` branches taken. Optionally, as collapsible HTML trees with highlights."
+maintainer: ["Lukasz Stafiniak <lukstafi@gmail.com>"]
+authors: ["Lukasz Stafiniak"]
+license: "LGPL-2.1-or-later"
+tags: ["logger" "debugger" "printf debugging"]
+homepage: "https://github.com/lukstafi/ppx_minidebug"
+doc: "https://lukstafi.github.io/ppx_minidebug/ppx_minidebug"
+bug-reports: "https://github.com/lukstafi/ppx_minidebug/issues"
+depends: [
+  "ocaml" {>= "5.3.0"}
+  "dune" {>= "3.10"}
+  "ppx_deriving"
+  "ppx_sexp_conv" {>= "v0.17.1"}
+  "ppxlib" {>= "0.36.2"}
+  "printbox" {>= "0.12"}
+  "printbox-text" {>= "0.12"}
+  "printbox-html" {>= "0.12"}
+  "printbox-md" {>= "0.12"}
+  "ptime"
+  "mtime" {>= "2.0"}
+  "re"
+  "sexplib0"
+  "ppx_expect" {with-test & >= "v0.9.0"}
+  "odoc" {with-doc}
+  "thread-local-storage" {>= "0.2"}
+  "mdx" {>= "2.5.0"}
+  "sqlite3"
+  "notty-community" {>= "0.2.4"}
+  "uutf"
+]
+dev-repo: "git+https://github.com/lukstafi/ppx_minidebug.git"
+x-maintenance-intent: ["2.2.(latest)" "2.4.(latest)" "(latest)"]
+# No "@runtest" here: the PPX-output tests compare pretty-printed code, which varies with the
+# ppxlib and compiler versions of the switch. They run in this repository's CI instead.
+build: [
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs "@install" "@doc" {with-doc}]
+]
+url {
+  src:
+    "https://github.com/lukstafi/ppx_minidebug/archive/refs/tags/3.2.0.tar.gz"
+  checksum: [
+    "md5=083cd01c3ea8ca27a8b2689037f1b17b"
+    "sha512=fb918c1bd77c77ea173b49c749d89e025cbed13f3db68e17c58eb0e51fc502cc7b8c7020369769f13ef3a83783a19931b0f1685a13fb349576df9d99532f9a06"
+  ]
+}
