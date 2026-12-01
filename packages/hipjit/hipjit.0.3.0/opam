@@ -1,0 +1,53 @@
+opam-version: "2.0"
+synopsis:
+  "Bindings to the AMD HIP runtime and the `hiprtc` library with a unified interface"
+description:
+  "Bindings to manually selected parts of `libamdhip64` and `libhiprtc`, with a few types and conversion functions to facilitate use. Mirrors the API of the `cudajit` package."
+maintainer: ["Lukasz Stafiniak <lukstafi@gmail.com>"]
+authors: ["Lukasz Stafiniak"]
+license: "MIT"
+tags: ["hip" "rocm" "jit" "hiprtc" "gpu" "amd"]
+homepage: "https://github.com/lukstafi/ocaml-hipjit"
+doc: "https://github.com/lukstafi/ocaml-hipjit/blob/master/README.md"
+bug-reports: "https://github.com/lukstafi/ocaml-hipjit/issues"
+depends: [
+  "ocaml" {>= "4.13"}
+  "dune" {>= "3.16"}
+  "ctypes" {>= "0.14.0"}
+  "ctypes-foreign"
+  "sexplib0"
+  "conf-hip"
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/lukstafi/ocaml-hipjit.git"
+# GPU tests cannot run under opam: on Linux its build sandbox hides the GPU device nodes
+# (/dev/kfd), and CI machines have no GPU. `--with-test` thus runs only the hiprtc test
+# (test_no_device); run the GPU tests with `dune test` from a clone.
+build-env: [
+  [ HIPJIT_NO_GPU = "true" ]
+]
+post-messages: [
+  "hipjit needs the AMD HIP runtime and hiprtc libraries at build and run time; these are provided through the conf-hip package, which resolves the SDK, exports HIP_PATH, and puts the SDK's bin directory on PATH via opam's environment. Load the opam environment -- e.g. `eval $(opam env)`, or its PowerShell equivalent -- so the amdhip64/hiprtc libraries are found."
+]
+x-maintenance-intent: ["(latest)"]
+url {
+  src: "https://github.com/lukstafi/ocaml-hipjit/archive/refs/tags/0.3.0.tar.gz"
+  checksum: [
+    "md5=85366a6e3d0af2fdcf18958d266964bb"
+    "sha512=f148b2261059b8f9ac9be3fe290d1225ca5bf09cc2a66cf23d4fa3a98bba17d2dc4c72840d00392119fae1b09deca98203edd693ac06fe4147d4c9a7fb55e16b"
+  ]
+}
