@@ -47,26 +47,24 @@ variables {
 EOF
     """] { os-family != "windows" }
   ["sh" "-exc" """
-    if [ -d "$CUDA_PATH" ]; then
-      CUDA_PREINSTALLED="true"
-    elif [ -d "/cygdrive/c/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.8" ]; then
-      CUDA_PATH="C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.8"
-      CUDA_PREINSTALLED="true"
-    elif [ -d "/cygdrive/c/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.9" ]; then
-      CUDA_PATH="C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9"
-      CUDA_PREINSTALLED="true"
-    elif [ -d "/cygdrive/c/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0" ]; then
-      CUDA_PATH="C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0"
-      CUDA_PREINSTALLED="true"
-    elif [ -d "/cygdrive/c/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.1" ]; then
-      CUDA_PATH="C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.1"
-      CUDA_PREINSTALLED="true"
-    elif [ -d "/cygdrive/c/Program Files/NVIDIA GPU Computing Toolkit/CUDA" ]; then
+    if [ -n "$CUDA_PATH" ] && [ -d "$CUDA_PATH" ]; then
       CUDA_PREINSTALLED="true"
     else
-      CUDA_PREINSTALLED="false"
+      # NVIDIA's installer puts each version in its own vX.Y directory: pick the newest,
+      # rather than a fixed list of versions that goes stale with every CUDA release.
+      ROOT_WIN='C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA'
+      ROOT="$(cygpath -u "$ROOT_WIN" 2>/dev/null || echo '/cygdrive/c/Program Files/NVIDIA GPU Computing Toolkit/CUDA')"
+      VERSION="$(ls "$ROOT" 2>/dev/null | grep -E '^v[0-9]+[.][0-9]+$' | sort -V | tail -n 1)"
+      if [ -n "$VERSION" ]; then
+        CUDA_PATH="${ROOT_WIN}\\\\${VERSION}"
+        CUDA_PREINSTALLED="true"
+      else
+        if [ -z "$CUDA_PATH" ]; then CUDA_PATH="$ROOT_WIN"; fi
+        CUDA_PREINSTALLED="false"
+      fi
     fi
-    echo 'opam-version: \"2.0\" variables { cuda_preinstalled: \"'$CUDA_PREINSTALLED'\" cuda_path: \"'$CUDA_PATH'\" }' > conf-cuda-config.config
+    # printf, not echo: some shells' echo would read the \\v of \\v13.0 as an escape.
+    printf 'opam-version: \"2.0\" variables { cuda_preinstalled: \"%s\" cuda_path: \"%s\" is_wsl: \"false\" }\\n' "$CUDA_PREINSTALLED" "$CUDA_PATH" > conf-cuda-config.config
     """] { os-family = "windows" }
   [ "sh" "-exc" "cat conf-cuda-config.config" ] {os-family = "windows"}
   [ "powershell" "-Command" "(Get-Content -Raw conf-cuda-config.config) -replace '\\\\', '\\\\' | Set-Content conf-cuda-config.config" ] {os-family = "windows"}
