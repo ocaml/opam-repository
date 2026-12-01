@@ -37,9 +37,11 @@ build: [
 dev-repo: "git+https://github.com/lukstafi/ocaml-cudajit.git"
 post-messages: [
   "NOTE: CUDA drivers are outside the scope of system packages and might need to be installed manually."
-  {failure & !conf-cuda-config:is_wsl}
-  "NOTE: double-check if CUDA drivers for Windows are installed and Linux libraries don't hide WSL stubs; see: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#network-repo-installation-for-wsl"
+  {failure & os-family != "windows" & !conf-cuda-config:is_wsl}
+  "NOTE: under WSL, the CUDA driver comes from the NVIDIA driver for Windows: double-check that it is installed, and that no Linux driver libraries hide the WSL stubs in /usr/lib/wsl/lib. See: https://docs.nvidia.com/cuda/wsl-user-guide/index.html#getting-started-with-cuda-on-wsl-2"
   {failure & conf-cuda-config:is_wsl}
+  "NOTE: double-check that the NVIDIA driver for Windows is installed. With CUDA 13, the toolkit's DLLs are under %CUDA_PATH%\\bin\\x64 rather than %CUDA_PATH%\\bin, and that directory must be on PATH, otherwise executables fail to start with 0xc0000135 (STATUS_DLL_NOT_FOUND)."
+  {failure & os-family = "windows"}
 ]
 x-maintenance-intent: ["(latest)"]
 url {
