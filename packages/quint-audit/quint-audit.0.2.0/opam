@@ -1,0 +1,43 @@
+opam-version: "2.0"
+synopsis: "Deterministic linter for Quint specifications"
+description: """
+Decodes quint's parse IR into typed OCaml structures and reports the
+   Quint LLM kit review checklist plus production-pitfall checks."""
+maintainer: ["Phill Clarke <phill@mimosadev.org>"]
+authors: ["Phill Clarke <phill@mimosadev.org>"]
+license: "AGPL-3.0-or-later"
+homepage: "https://github.com/Mimosa-Grove/quint-audit"
+bug-reports: "https://github.com/Mimosa-Grove/quint-audit/issues"
+dev-repo: "git+https://github.com/Mimosa-Grove/quint-audit.git"
+depends: [
+  "ocaml" {>= "5.3"}
+  "dune" {>= "3.17"}
+  "yojson"
+  "cmdliner"
+  "alcotest" {with-test}
+  "qcheck" {with-test}
+  "qcheck-alcotest" {with-test}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+x-maintenance-intent: ["(latest)"]
+url {
+  src: "https://github.com/Mimosa-Grove/quint-audit/archive/refs/tags/0.2.0.tar.gz"
+  checksum: [
+    "sha256=11bc2feb63ccfda2fd6b528f5747ceb1938f4f5d5044a708e4ca204d21804565"
+    "sha512=f1b99ffe5b238b068818a5bb658490aa9de63af0f0141a7fcec54b0e239a616f24ecf554bf8702ff08001ef0985bfa220a7c84a07e473628baca5aa32aab3bdc"
+  ]
+}
