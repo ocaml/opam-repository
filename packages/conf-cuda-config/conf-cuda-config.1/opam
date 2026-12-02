@@ -56,7 +56,9 @@ EOF
       ROOT="$(cygpath -u "$ROOT_WIN" 2>/dev/null || echo '/cygdrive/c/Program Files/NVIDIA GPU Computing Toolkit/CUDA')"
       VERSION="$(ls "$ROOT" 2>/dev/null | grep -E '^v[0-9]+[.][0-9]+$' | sort -V | tail -n 1)"
       if [ -n "$VERSION" ]; then
-        CUDA_PATH="${ROOT_WIN}\\\\${VERSION}"
+        # No backslashes here: opam hands this script to Cygwin's sh through a Windows command
+        # line, and a doubled backslash before ${VERSION} came out as an escaped dollar.
+        CUDA_PATH="$(cygpath -w "$ROOT/$VERSION" 2>/dev/null || printf '%s/%s' "$ROOT_WIN" "$VERSION")"
         CUDA_PREINSTALLED="true"
       else
         if [ -z "$CUDA_PATH" ]; then CUDA_PATH="$ROOT_WIN"; fi
