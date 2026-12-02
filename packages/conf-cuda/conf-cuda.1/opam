@@ -10,7 +10,8 @@ build: [
   ["sh" "-exc" "cat <<EOF > test.c
    #include  \"cuda.h\"
    #include  \"nvrtc.h\"
-   "]
+EOF
+"]
   ["sh" "-exc" "$(ocamlc -config-var c_compiler) -c $CFLAGS -I'%{conf-cuda-config:cuda_path}%/include' test.c"]  
 ]
 # Note: the minimal set of packages directly from NVidia repositories, e.g. for cudajit:
@@ -44,7 +45,7 @@ post-messages: [
   "Otherwise: install CUDA manually, or verify that CUDA_PATH is set properly and re-install the opam package conf-cuda-config. We recommend the latest version of CUDA, at least v12.8. See: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html"
   {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & os = "linux"}
   "Install CUDA with NVIDIA's installer, which sets CUDA_PATH; restart the shell so that opam sees CUDA_PATH, then re-install the opam package conf-cuda-config. We recommend the latest version of CUDA, at least v12.8. See: https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html"
-  {failure & os-family = "windows"}
+  {failure & !conf-cuda-config:cuda_preinstalled & os-family = "windows"}
   "CUDA is not available on macOS: NVIDIA dropped macOS support after CUDA 10.2."
   {failure & os = "macos"}
   "If CUDA is supported on your system, install CUDA manually, or verify that CUDA_PATH is set properly, and re-install the opam package conf-cuda-config. See: https://docs.nvidia.com/cuda/"
