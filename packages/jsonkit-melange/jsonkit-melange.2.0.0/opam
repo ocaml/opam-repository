@@ -1,0 +1,49 @@
+opam-version: "2.0"
+synopsis:
+  "Compositional JSON encode/decode library and deriving PPX for Melange"
+description:
+  "jsonkit for Melange: converts JSON to typed OCaml values, where a JSON value is the Js.Json.t that JSON.parse returns, so no intermediate representation is built and the runtime stays small. It includes composable encoders and decoders and a deriving PPX that generates the conversions. For native OCaml there is the jsonkit package: it exposes the same Jsonkit module, takes the same attributes and produces the same JSON, on top of Yojson."
+maintainer: [
+  "Antonio Nuno Monteiro <anmonteiro@gmail.com>"
+  "Javier Chávarri <javier.chavarri@gmail.com>"
+  "Pedro Lisboa <pedrobslisboa@gmail.com>"
+]
+authors: ["glennsl" "Andrey Popp" "Pedro Lisboa"]
+license: ["LGPL-3.0-only" "MPL-2.0"]
+homepage: "https://github.com/melange-community/jsonkit/"
+bug-reports: "https://github.com/melange-community/jsonkit/issues"
+depends: [
+  "dune" {>= "3.16"}
+  "ocaml"
+  "melange" {>= "4.0.0"}
+  "melange-jest" {with-test}
+  "reason" {>= "3.10.0" & with-test}
+  "ppxlib" {>= "0.38.0"}
+  "opam-check-npm-deps" {>= "4.1.0" & with-dev-setup & opam-version < "2.6"}
+  "ocaml-lsp-server" {with-dev-setup}
+  "ocamlformat" {= "0.28.1" & with-dev-setup}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/melange-community/jsonkit.git"
+url {
+  src:
+    "https://github.com/melange-community/jsonkit/archive/refs/tags/jsonkit.2.0.0.tar.gz"
+  checksum: [
+    "md5=65cbbb436bfcc2fcb43b6e52987102ae"
+    "sha512=404914ea2b2bd2917d9f8001b699ad0b027bc31647ab781f9a266cdf08511c4a538ee913f5a893a94160cf7357fc9e763dadbb7c4c29c6ea806639356ae1eedc"
+  ]
+}
