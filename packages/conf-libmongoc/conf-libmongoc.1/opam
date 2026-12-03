@@ -1,0 +1,62 @@
+opam-version: "2.0"
+synopsis: "Virtual package relying on a libmongoc 2.x system installation"
+description: """
+This package can only install if libmongoc 2.x, the MongoDB C driver, and
+libbson 2.x are installed on the system. It checks for the pkg-config module
+mongoc2, which requires bson2."""
+maintainer: "Cuihtlauac ALVARADO <cuihtlauac@tarides.com>"
+authors: "MongoDB, Inc."
+homepage: "https://github.com/mongodb/mongo-c-driver"
+bug-reports: "https://github.com/tarides/mongoc-ocaml/issues"
+license: "Apache-2.0"
+flags: conf
+build: [conf-pkg-config:command "--print-errors" "--exists" "mongoc2"]
+depends: [
+  "conf-pkg-config" {>= "5" & build}
+]
+# Only where the distribution ships libmongoc 2.x. Every package listed
+# provides or pulls in libbson.
+depexts: [
+  ["libbson-dev" "libmongoc-dev"] {os-family = "debian" | os-family = "ubuntu"}
+  ["mongo-c-driver-devel"] {os-distribution = "fedora"}
+  ["mongo-c-driver-devel" "bson-devel"]
+    {os-distribution = "opensuse-tumbleweed"}
+  # EPEL 10; also needs the CRB repository (enabled in the ocaml/opam images)
+  ["epel-release" "mongo-c-driver-devel"]
+    {(os-distribution = "centos" | os-distribution = "rocky" |
+      os-distribution = "almalinux") &
+     os-version >= "10"}
+  # RHEL has no epel-release package: EPEL and CRB must be enabled beforehand
+  ["mongo-c-driver-devel"] {os-distribution = "rhel" & os-version >= "10"}
+  ["mongo-c-driver"] {os-family = "arch"}
+  ["mongo-c-driver"] {os = "freebsd"}
+  ["mongo-c-driver"] {os = "macos" & os-distribution = "homebrew"}
+  ["mingw-w64-x86_64-mongo-c-driver"] {os = "win32" & os-distribution = "msys2"}
+]
+# Shown before the depexts are installed: without CRB, dnf fails and opam
+# stops before the build, so post-messages would never print
+messages: [
+  "mongo-c-driver-devel needs the CRB repository: enable it first (sudo dnf install dnf-plugins-core && sudo dnf config-manager --set-enabled crb; on RHEL, sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms, and install EPEL)"
+    {(os-distribution = "centos" | os-distribution = "rocky" |
+      os-distribution = "rhel") &
+     os-version >= "10"}
+]
+post-messages: [
+  "conf-libmongoc needs libmongoc 2.x and libbson 2.x (pkg-config modules mongoc2 and bson2). Debian < 14, Ubuntu < 26.04 (and the derivatives based on them, such as Linux Mint and Pop!_OS), Fedora < 45, Alpine, Oracle Linux, RHEL-family < 10, MacPorts and NixOS ship only 1.x; openSUSE Leap and OpenBSD ship no libmongoc. Otherwise, build it from source (https://www.mongodb.com/docs/languages/c/c-driver/current/install-from-source/); unless its prefix is /usr, add <prefix>/lib/pkgconfig to PKG_CONFIG_PATH (lib64 instead of lib on 64-bit Linux other than the Debian family, Arch and Alpine) and the same library directory to LD_LIBRARY_PATH, before opam install and to run the programs linked against it. On macOS, use Homebrew's mongo-c-driver instead."
+    {failure}
+]
+# opam-repo-ci platforms whose system package is libmongoc 1.x, or none
+x-ci-accept-failures: [
+  "alpine-3.24"
+  "centos-9"
+  "debian-12"
+  "debian-13"
+  "fedora-43"
+  "fedora-44"
+  "opensuse-16.0"
+  "opensuse-16.1"
+  "ubuntu-22.04"
+  "ubuntu-24.04"
+  "cygwin-mingw"
+]
+x-maintenance-intent: ["(latest)"]
