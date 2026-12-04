@@ -1,0 +1,34 @@
+opam-version: "2.0"
+maintainer: "Lukasz Stafiniak <lukstafi@gmail.com>"
+authors: ["Advanced Micro Devices, Inc."]
+homepage: "https://rocm.docs.amd.com/projects/HIP/"
+bug-reports: "https://github.com/ocaml/opam-repository/issues"
+license: "MIT"
+# Like conf-cuda, no depexts: the HIP SDK is commonly installed from AMD's own packages (or the
+# Windows installer) rather than from the distribution, so availability is not restricted.
+build: [
+  ["sh" "-exc" "printf '#include <hip/hip_runtime_api.h>\\n#include <hip/hiprtc.h>\\nint main(void) { return 0; }\\n' > test.c"]
+  ["sh" "-exc" "$(ocamlc -config-var c_compiler) -c $CFLAGS -D__HIP_PLATFORM_AMD__ -I'%{conf-hip-config:hip_path}%/include' test.c"]
+]
+depends: [
+  "conf-hip-config"
+  "ocaml"
+]
+# PATH: the SDK's bin directory (hiprtc's DLLs, the SDK tools), which AMD's Windows installer
+# (unlike NVIDIA's) does not put on PATH. hipjit finds the libraries without it; other consumers
+# may not. Harmless elsewhere.
+setenv: [
+  [ HIP_PATH = "%{conf-hip-config:hip_path}%" ]
+  [ PATH += "%{conf-hip-config:hip_path}%/bin" ]
+]
+post-messages: [
+  "The HIP headers were not found under %{conf-hip-config:hip_path}%. Install ROCm (Linux) or the AMD HIP SDK (Windows), or set HIP_PATH to the SDK prefix, then reinstall conf-hip-config. See: https://rocm.docs.amd.com/projects/install-on-linux/ and https://rocm.docs.amd.com/projects/install-on-windows/"
+  {failure}
+  "Execute: $ sudo apt install libamdhip64-dev (the distribution's ROCm), or install ROCm from AMD's repositories"
+  {failure & (os-family = "debian" | os-family = "ubuntu")}
+]
+synopsis: "Virtual package relying on an AMD HIP SDK installation"
+description:
+  "This package can only install if the AMD HIP runtime and hiprtc headers are installed on the system. It exports HIP_PATH and puts the SDK's bin directory on PATH through opam's environment."
+flags: conf
+x-maintenance-intent: ["(latest)"]
