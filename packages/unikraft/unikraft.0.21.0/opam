@@ -1,0 +1,35 @@
+opam-version: "2.0"
+synopsis: "Unikraft sources"
+description: "Source package for Unikraft"
+maintainer: "samuel@tarides.com"
+authors: "Unikraft contributors"
+license: ["BSD-3-Clause" "MIT" "GPL-2.0-or-later" "GPL-2.0-only"]
+homepage: "https://unikraft.org"
+bug-reports: "https://github.com/mirage/ocaml-unikraft/issues"
+tags: "org:mirage"
+depends: [
+    "conf-bison"
+    "conf-flex"
+    "conf-python-3"
+]
+install: [
+  ["rm" "-rf" ".github" ".gitignore"]
+  ["cp" "-r" "." "%{_:lib}%"]
+]
+depexts: [
+  [ "make" "gnu-sed" "coreutils" "grep" ]
+    {os = "macos" & os-distribution = "homebrew"}
+]
+dev-repo: "git+https://github.com/unikraft/unikraft.git"
+url {
+  src:
+    "https://github.com/mirage/unikraft/archive/refs/tags/v0.21.0.tar.gz"
+  checksum:
+    "sha256=7c9afd6fdfd00a5fc1c10e053d098518f55cbfb2a576648f81eb244ebb58ddab"
+}
+x-maintenance-intent: ["(latest)"]
+x-ci-accept-failures: [
+  "msys2-mingw"
+  # The Unikraft sources contain a symbolic link, which can fail to be extracted
+  # on Windows
+]
