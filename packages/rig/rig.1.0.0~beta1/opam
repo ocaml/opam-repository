@@ -1,0 +1,47 @@
+opam-version: "2.0"
+synopsis: "Compute devices for OCaml"
+description:
+  "Rig drives the host's CPU, Metal, CUDA, AMD and NVIDIA GPUs, files and remote machines as devices: their memory, the order of work across them, and the work itself. AMD and NVIDIA GPUs run through their kernel drivers or directly over PCI."
+maintainer: ["Thibaut Mattio <thibaut.mattio@gmail.com>"]
+authors: ["Thibaut Mattio <thibaut.mattio@gmail.com>"]
+license:
+  "ISC AND MIT AND NCSA AND Apache-2.0 WITH LLVM-exception AND Apache-2.0"
+tags: ["gpu" "device" "driver" "metal" "cuda" "amd" "nvidia"]
+homepage: "https://github.com/raven-ml/raven"
+doc: "https://raven-ml.dev/docs/"
+bug-reports: "https://github.com/raven-ml/raven/issues"
+depends: [
+  "ocaml" {>= "5.5.0"}
+  "dune" {>= "3.22"}
+  "conf-linux-libc-dev" {os = "linux"}
+  "windtrap" {with-test & >= "0.3.1"}
+  "thumper" {with-test & >= "0.1.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/raven-ml/raven.git"
+x-maintenance-intent: ["(latest)"]
+# rig addresses memory beyond what a 32-bit int holds, and its PCI drivers
+# store values little-endian.
+available: arch != "x86_32" & arch != "arm32" & arch != "ppc32" & arch != "s390x"
+url {
+  src: "https://github.com/raven-ml/raven/archive/70053330bcbbd6079633c02ebdf0e2b27211563c.tar.gz"
+  checksum: [
+    "sha256=5637d3a2b446b3227b486f1a0f58a798dd61bfa252872bb0a8698942dbc1f850"
+    "sha512=96669ccb1038c6b7a5c6b291f483b1eecd7c8534d0466d484e9d56189f485284d9f1c3ea5f56aa1cb4855c459e4553219353516b2ce71aed0209073b92d7beae"
+  ]
+}
+x-commit-hash: "70053330bcbbd6079633c02ebdf0e2b27211563c"
