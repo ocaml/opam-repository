@@ -1,0 +1,42 @@
+opam-version: "2.0"
+name: "qocq"
+synopsis: "Quint-to-Rocq emitter with kernel-checked proofs"
+description: """
+qocq turns a Quint specification into a Rocq file that the proof checker
+verifies. It translates a documented subset of Quint and refuses every other
+construct with a ranked code."""
+maintainer: ["Phill Clarke <phill@mimosadev.org>"]
+authors: ["Phill Clarke <phill@mimosadev.org>"]
+license: "AGPL-3.0-or-later"
+homepage: "https://github.com/Mimosa-Grove/qocq"
+bug-reports: "https://github.com/Mimosa-Grove/qocq/issues"
+dev-repo: "git+https://github.com/Mimosa-Grove/qocq.git"
+depends: [
+  "ocaml" {>= "5.3"}
+  "dune" {>= "3.25"}
+  "yojson" {>= "3.0"}
+  "rocq-prover" {>= "9.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+x-maintenance-intent: ["(latest)"]
+url {
+  src: "https://github.com/Mimosa-Grove/qocq/archive/refs/tags/0.2.0.tar.gz"
+  checksum: [
+    "sha256=dde67dcf8a192c7e50116741472a1a918c8909c72fd7d106333cfd45ade78014"
+    "sha512=6456553dbef273c92972080f14ba5a58ad76bc573bf1716a5ddac356c54a05c780e43902c8cc8978910e85ae1574663849b683631728212632ba72e2398d1dcb"
+  ]
+}
