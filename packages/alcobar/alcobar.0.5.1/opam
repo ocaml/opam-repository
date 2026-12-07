@@ -1,0 +1,55 @@
+opam-version: "2.0"
+synopsis: "Write tests, let a fuzzer find failing cases"
+description: """
+Alcobar is a library for testing code, combining QuickCheck-style
+property-based testing and the magical bug-finding powers of
+[afl-fuzz](http://lcamtuf.coredump.cx/afl/).
+"""
+maintainer: ["Thomas Gazagnaire <thomas@gazagnaire.org>"]
+authors: ["Stephen Dolan <stephen.dolan@cl.cam.ac.uk>"]
+license: "MIT"
+homepage: "https://github.com/samoht/alcobar"
+bug-reports: "https://github.com/samoht/alcobar/issues"
+depends: [
+  "dune" {>= "3.21"}
+  "ocaml" {>= "4.11"}
+  "alcotest" {>= "1.7.0"}
+  "fmt" {>= "0.8.7"}
+  "base-unix"
+  "mdx" {with-test}
+  "re" {with-test & >= "1.11"}
+  "cmdliner" {>= "1.1.0"}
+  "afl-persistent" {>= "1.1"}
+  "astring" {with-test}
+  "fpath" {with-test}
+  "pprint" {with-test}
+  "uucp" {with-test}
+  "uunf" {with-test}
+  "uutf" {with-test}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/samoht/alcobar.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/samoht/alcobar/releases/download/v0.5.1/alcobar-0.5.1.tbz"
+  checksum: [
+    "sha256=6d32663982a2731f69c2f0406ef7762a708e5df4cdd65d9f141268c73c5794f3"
+    "sha512=08862907993808d9df229a3c69a79724be4e680deaf657cad37ed1c728f7bdf26c1bd4cd59a50ffd04f27aa45927778f2b76d5284a93d8041ecf3fd6fa51253c"
+  ]
+}
+x-commit-hash: "7778695d574b1665b1c1223f292d344e2f6a8d3e"
