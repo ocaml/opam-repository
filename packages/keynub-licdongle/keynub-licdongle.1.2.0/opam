@@ -1,0 +1,41 @@
+opam-version: "2.0"
+synopsis: "Client for the KeyNub USB license dongle"
+description:
+  "Verify that a KeyNub USB license dongle is genuine, read and write the license records it stores, use its hardware counters and encrypt data so that only a dongle can decrypt it. Pure OCaml over the SDK's flat C API through ctypes-foreign: the native library is loaded at run time, nothing is linked."
+maintainer: ["KeyNub <info@keynub.com>"]
+authors: ["KeyNub"]
+license: "Apache-2.0"
+tags: ["licensing" "copy protection" "dongle" "usb" "hardware"]
+homepage: "https://www.keynub.com/developers/ocaml/"
+doc:
+  "https://github.com/AB-KeyNub/KeyNub-SDK/blob/master/bindings/ocaml/README.md"
+bug-reports: "https://github.com/AB-KeyNub/KeyNub-SDK/issues"
+depends: [
+  "dune" {>= "3.0"}
+  "ocaml" {>= "4.08"}
+  "ctypes" {>= "0.20"}
+  "ctypes-foreign" {>= "0.20"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/AB-KeyNub/KeyNub-SDK.git"
+url {
+  src: "https://github.com/AB-KeyNub/KeyNub-SDK/archive/refs/tags/bindings/ocaml/v1.2.0.tar.gz"
+  checksum: [
+    "sha256=46959c8d7eb966dc512e22ba397754fe0dfb8040489cfbc8d91f58781393baba"
+    "sha512=a28be65d2f9ab9fb09557f10f6084674cdffd643d884774e749cabf31dba9293c6fdfeb5bb353551914d59e053c55e40e99bd75252b214e385734ec520feb545"
+  ]
+}
