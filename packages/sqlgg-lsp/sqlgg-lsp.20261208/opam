@@ -1,0 +1,52 @@
+opam-version: "2.0"
+maintainer: "ygrek@autistici.org"
+authors: ["ygrek"]
+homepage: "https://ygrek.org/p/sqlgg/"
+dev-repo: "git+https://github.com/ygrek/sqlgg.git"
+bug-reports: "https://github.com/ygrek/sqlgg/issues"
+license: "GPL-2.0-only"
+tags: [ "org:ygrek" ]
+synopsis: "Language server for SQL, driven by the sqlgg front end"
+description: """
+Type-checks SQL documents with sqlgg and reports what it finds to an editor:
+errors as diagnostics, the columns and parameters of a statement on hover,
+the names in scope as completions, and the CREATE TABLE a name comes from as
+its definition.
+
+Kept apart from the sqlgg package so that generating code does not drag in an
+editor's worth of dependencies.
+"""
+build: [
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs "@install" "@doc" {with-doc}]
+]
+depends: [
+  "ocaml" {>= "4.14.0"}
+  "dune" {>= "2.7"}
+  "sqlgg" {= version}
+  "yojson" {>= "1.6.0"}
+  "menhir" {>= "20180523"}
+  "menhirLib" {>= "20180523"}
+  "ppx_deriving" {>= "4.3"}
+  "ppx_deriving_hash" {>= "0.1.3"}
+  "ppx_deriving_yojson" {>= "3.6.0"}
+  "ppx_enumerate" {>= "v0.15.0"}
+  "ppx_deriving_variant_string" {>= "1.0.1"}
+  "linol" {>= "0.11"}
+  "linol-lwt" {>= "0.11"}
+  "re" {>= "1.7.2"}
+  "base-unix"
+  "extlib" {with-test & >= "1.7.8"}
+  "ounit" {with-test}
+  "qcheck-core" {with-test & >= "0.25"}
+  "odoc" {with-doc}
+]
+url {
+  src:
+    "https://github.com/ygrek/sqlgg/releases/download/20261208/sqlgg-20261208.tbz"
+  checksum: [
+    "sha256=a953942fbe353422f253f58c06e1748bc958f7d8d1e20cdcc844bffb45450f64"
+    "sha512=71a7716e76e1d4ac046083efa26846f2bb54f96094d97e285db715cf2a03baf34d1700c972f8645514a5faf7d3f12d5238e542d544cc16a5ad7ba4ed1e68539e"
+  ]
+}
+x-commit-hash: "8eae0ca683649f452c3063de751776275e9eb44e"
