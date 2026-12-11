@@ -1,0 +1,47 @@
+opam-version: "2.0"
+synopsis: "Build-time syntax highlighting"
+description:
+  "An extensible library that uses textmate grammars to syntax highlight source code."
+maintainer: ["patrick@sirref.org"]
+authors: ["Patrick Ferris"]
+license: "ISC"
+tags: ["syntax" "highlighting"]
+homepage: "https://patrick.sirref.org/hilite"
+bug-reports: "https://github.com/patricoferris/hilite"
+depends: [
+  "dune" {>= "3.8"}
+  "ocaml"
+  "mdx" {>= "2.4.1" & with-test}
+  "cmarkit" {>= "0.3.0" & with-test}
+  "re" {>= "1.14.0" & with-test}
+  "textmate-language" {>= "0.3.3"}
+  "odoc" {with-doc}
+]
+depopts: [
+  "re" {>= "1.14.0"}
+  "cmarkit" {>= "0.3.0"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://git.sirref.org/hilite"
+url {
+  src: "https://patrick.sirref.org/software/hilite/releases/hilite-0.6.0.tbz"
+  checksum: [
+    "sha256=1470f3ab270d6f059a701e78a36a2bc62098543f5349a268c6426f65a00f623c"
+    "sha512=db6920b6687350cd8270526758752eb66b468ccd78428b0ddf414b5bcd647f3552a3c6cb558773b9c1fa26746773a65039c663bd22ba0c8774aa2beee81b6ee6"
+  ]
+}
+x-commit-hash: "f279ddab015a61021b2e3a9039c2f36669b6d961"
+x-maintenance-intent: ["(latest)"]
