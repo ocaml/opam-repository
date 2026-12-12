@@ -1,0 +1,45 @@
+opam-version: "2.0"
+synopsis: "Declaring terminals (jj_tui fork)"
+description:
+  "Fork of Notty (via ocaml-dune/notty) used by jj_tui. Notty is a declarative terminal library for OCaml structured around a notion of composable images. This fork adds full ANSI escape parsing and printing, extra colours and styles (dim, unsafe colours), Windows winsize support and other fixes."
+maintainer: ["eli.jambu@gmail.com"]
+authors: ["David Kaloper <dk505@cam.ac.uk>" "Eli Dowling"]
+license: "ISC"
+homepage: "https://github.com/faldor20/notty"
+bug-reports: "https://github.com/faldor20/notty/issues"
+depends: [
+  "dune" {>= "3.5"}
+  "ocaml" {>= "4.08.0"}
+  "cppo" {build & >= "1.1.0"}
+  "uutf" {>= "1.0.0"}
+  "odoc" {with-doc}
+]
+depopts: ["lwt"]
+conflicts: [
+  "lwt" {< "2.5.2"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/faldor20/notty.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/faldor20/notty/releases/download/0.1.0/notty_eli-0.1.0.tbz"
+  checksum: [
+    "sha256=875dc627c5d745cdff2cb05fddffcafd255e0ce6e72349fea3c9997faf765c7b"
+    "sha512=638e8ad77d0319432256656e25362ad306c435c469473516c5f7c503a2ffe06098ecb998efb5b46b3cb01a9cabba3627a4ba833c14e220a6a3fb82e6d25f444a"
+  ]
+}
+x-commit-hash: "d482ed596daaac47994debbdab7c94d492450ed4"
