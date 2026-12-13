@@ -1,0 +1,65 @@
+opam-version: "2.0"
+synopsis:
+  "Full-stack reactive UI, WCAG styling, middleware server, and custom renderer engine in pure OCaml"
+description:
+  "Quartz brings React/Svelte ergonomics, Tailwind-style type-safe CSS with WCAG 2.1/APCA contrast math, Express/NestJS-style middleware, pure-OCaml auth, native desktop & mobile targets, and multi-target custom renderers (LiveView HTML, Static SSG, Flexbox TUI, Canvas2D, Markdown, JSON Scenegraph) to OCaml with zero mandatory third-party opam dependencies."
+maintainer: ["Abhradeep Basak <abhradeepbasak07@gmail.com>"]
+authors: ["Abhradeep Basak <abhradeepbasak07@gmail.com>"]
+license: "MIT"
+homepage: "https://github.com/cryogenicdeadfrost/quartz"
+doc: "https://cryogenicdeadfrost.github.io/quartz-pages/"
+bug-reports: "https://github.com/cryogenicdeadfrost/quartz/issues"
+depends: [
+  "dune" {>= "3.0"}
+  "ocaml" {>= "4.14.0"}
+  "odoc" {with-doc}
+]
+depopts: [
+  "lwt"
+  "logs"
+  "yojson"
+  "uutf"
+  "uucp"
+  "re"
+]
+conflicts: [
+  "lwt" {< "5.4.0"}
+  "logs" {< "0.7.0"}
+  "yojson" {< "1.7.0"}
+  "uutf" {< "1.0.3"}
+  "uucp" {< "14.0.0"}
+  "re" {< "1.9.0"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/cryogenicdeadfrost/quartz.git"
+patches: ["fix-sandbox-bind-tests.patch"]
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/cryogenicdeadfrost/quartz/archive/refs/tags/v4.4.4.4.tar.gz"
+  checksum: [
+    "sha256=0cf1594dad0466e85518f2218d2a11882f473b57b7e3bcbdbd750fd7246163cd"
+    "sha512=68f7233de7a63eb234200011318a195d00d444a5618c9c3dfe453500aed49bc9d45ddc45e7cda027858f23c601951a87ab404c691ba057bfd110df45f97ca9fe"
+  ]
+}
+extra-source "fix-sandbox-bind-tests.patch" {
+  src:
+    "https://github.com/cryogenicdeadfrost/quartz/commit/7d45c8a3031c5f6293666456acc8564332d87625.patch?full_index=1"
+  checksum: [
+    "sha256=25d7376f59697da142c9cad53bb5dadf6d1ee0be1b398136df93f513ce4cb983"
+    "sha512=68e99bb6d326f89a7eb4572050844c941685d78cf8203d29665cea5e50c5c7e5590e64901d226ba8361301403e36d96e5433d6df5e440e62b7de577c595ca133"
+  ]
+}
