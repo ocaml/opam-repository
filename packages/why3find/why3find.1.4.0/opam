@@ -1,0 +1,59 @@
+opam-version: "2.0"
+synopsis: "A Why3 Package Manager"
+description:
+  "The why3find utility is designed for managing packages for why3 developers and associated OCaml extracted code."
+maintainer: ["loic.correnson@cea.fr" "francois.bobot@cea.fr"]
+authors: [
+  "Loïc Correnson <loic.correnson@cea.fr>"
+  "Benjamin Jorge <benjamin.jorge@cea.fr>"
+  "François Bobot <francois.bobot@cea.fr>"
+]
+license: "LGPL-2.1-only"
+tags: "why3"
+homepage: "https://git.frama-c.com/pub/why3find"
+doc: "https://git.frama-c.com/pub/why3find"
+bug-reports: "https://git.frama-c.com/pub/why3find/issues"
+depends: [
+  "cpu"
+  "xdg"
+  "dune-site" {>= "3.4"}
+  "why3" {>= "1.9.0" & < "1.10.0"}
+  "ocaml" {>= "5.2.0"}
+  "yojson" {>= "1.7.0"}
+  "terminal_size" {>= "0.2.0"}
+  "zmq" {with-test}
+  "dune" {>= "3.18" & with-test & < "3.25.0"}
+  "ocp-indent" {with-test & = "1.10.0"}
+  "headache" {with-test & = "1.08"}
+  "odoc" {with-doc}
+]
+depopts: [
+  "zmq" {>= "5.0.0"}
+]
+available: os != "win32"
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "--promote-install-files=false"
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+  ["dune" "install" "-p" name "--create-install-files" name]
+]
+dev-repo: "git+https://git.frama-c.com/pub/why3find.git"
+url {
+  src:
+    "https://git.frama-c.com/pub/why3find/-/archive/1.4.0/why3find-1.4.0.tar.gz"
+  checksum: [
+    "md5=8712d66c19b3f3ebd2444753cfbce4eb"
+    "sha512=4b5961507e79a002f83c5b19dd005be5d2ff34164163add67af44bf68e10f04714b6d5d169054119858cede11533d887c88793bd898cb350db9564cf7b5e2a78"
+  ]
+}
+x-maintenance-intent: ["(latest)"]
