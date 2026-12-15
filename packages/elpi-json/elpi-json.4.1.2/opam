@@ -1,0 +1,39 @@
+opam-version: "2.0"
+maintainer: "Enrico Tassi <enrico.tassi@inria.fr>"
+authors: [ "Enrico Tassi" ]
+license: "LGPL-2.1-or-later"
+homepage: "https://github.com/LPCIC/elpi"
+bug-reports: "https://github.com/LPCIC/elpi/issues"
+dev-repo: "git+https://github.com/LPCIC/elpi.git"
+synopsis: "Yojson bindings for Elpi, as a plugin"
+description: """
+The plugin of the findlib package elpi-json: a program accumulates it with
+`accumulate "+elpi-json".`, and its utilities written in Elpi with
+`accumulate "+elpi-json/utils".`. Its names are in the namespace json;
+rocq-elpi's json app (rocq-elpi-json) is written over it.
+"""
+x-maintenance-intent: ["(latest)"]
+depends: [
+  "ocaml" {>= "4.14.0"}
+  "dune" {>= "3.17"}
+  "elpi" {= version}
+  "yojson" {>= "2.0"}
+  # build only: the runtime of [@@deriving show] (ppx_deriving.runtime)
+  # comes with elpi, which depends on ppx_deriving
+  "ppx_deriving" {build}
+  "ppx_elpi" {build & = version}
+]
+build: [
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs]
+  ["dune" "runtest" "-p" name "-j" jobs "elpi-json"] {with-test}
+]
+url {
+  src:
+    "https://github.com/LPCIC/elpi/releases/download/v4.1.2/elpi-4.1.2.tbz"
+  checksum: [
+    "sha256=6675d4fe3eac622fe627ddd4ba2ce993a372107106cc8a2fed55dc89aa46f9a4"
+    "sha512=05c0123a7cc3a34c7766bc5bdd990c0b018de4ec81d5fb570506099c9a312b849165df02eb2fecd4c592f36a6f3ddafe817ad3739f458630fed9572245b7ae6e"
+  ]
+}
+x-commit-hash: "b2045dc1874312a32523a50a9a8bb694c0eb4e64"
