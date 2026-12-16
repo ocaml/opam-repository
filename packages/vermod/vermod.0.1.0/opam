@@ -1,0 +1,39 @@
+opam-version: "2.0"
+synopsis: "Generate typed OxCaml libraries from checked Lean modules"
+description: """
+Vermod checks Lean 4.36.0 definitions and required theorems, audits their
+assumptions and generates typed OxCaml interfaces and implementations.
+The vermod-ocaml command consumes a versioned module request. The
+vermod-export bridge also supplies checked inputs to the Rust generator.
+The package includes the pinned LeanOx sources. It needs an OxCaml switch
+with the OxCaml opam repository enabled and Python 3.10 or later.
+"""
+maintainer: "Alexy Khrabrov <deliverable@gmail.com>"
+authors: "Vermod contributors"
+license: "Apache-2.0"
+homepage: "https://github.com/querygraph/vermod"
+doc: "https://github.com/querygraph/vermod/blob/v0.1.0/USAGE.md"
+bug-reports: "https://github.com/querygraph/vermod/issues"
+dev-repo: "git+https://github.com/querygraph/vermod.git"
+depends: [
+  "ocaml" {>= "5.4"}
+  "oxcaml"
+  "dune" {build & >= "3.20"}
+  "ocamlfind" {build}
+  "zarith"
+  "yojson" {>= "2.2"}
+  "conf-python-3"
+]
+build: [
+  ["python3" "-c" "import sys; assert sys.version_info >= (3, 10)"]
+  [make "bridge-archive" "LEANOX=vendor/leanox" "OPAM="]
+  ["sh" "release/test-opam.sh"] {with-test}
+]
+x-maintenance-intent: ["(latest)"]
+url {
+  src: "https://github.com/querygraph/vermod/releases/download/v0.1.0/vermod-0.1.0.tar.gz"
+  checksum: [
+    "sha256=676888337cc638800969eea4ee79b68391eb44864b528761a47233ba991e9244"
+    "sha512=dc3208aab0b993ed666cd0b9a18e144026b6d39f22264f0140f576c33311dd0b7492ecaacfee7e0de878ce7e900b6c429c2ac20fa1ffec7fbd00acd8d87c4dea"
+  ]
+}
