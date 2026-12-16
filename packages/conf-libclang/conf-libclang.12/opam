@@ -2,43 +2,79 @@ opam-version: "2.0"
 maintainer: "Thierry Martinez <martinez@nsup.org>"
 authors: "The LLVM team"
 homepage: "http://llvm.org"
-bug-reports: "https://llvm.org/bugs/"
+bug-reports: "https://github.com/thierry-martinez/conf-libclang"
+dev-repo: "git+https://github.com/ocamllibs/conf-libclang.git"
 license: "MIT"
 build-env: [
   [HOMEBREW_NO_AUTO_UPDATE = "1"]
 ]
 build: [
-  ["bash" "-ex" "configure.sh" version]
+  ["ocamlfind" "ocamlopt" "-package" "unix,stdcompat" "-linkpkg" "-o" "configure" "utils.ml" "configure.ml"]
+  ["./configure" "12"]
 ]
 depends: [
-  "conf-bash" {build}
+  "ocamlfind" {build}
+  "stdcompat" {build & >= "19"}
 ]
 depexts: [
-  ["llvm@12"] {os = "macos"} # Brew already has a package for llvm@13
-  ["llvm" "clang"] {os-distribution = "arch"}
-  ["libclang-dev" "llvm-dev"] {os-family = "debian"}
-  ["clang-dev" "llvm-dev" "clang-static"] {os-distribution = "alpine"}
-  ["clang-devel" "llvm-devel" "llvm-static" "zlib-devel"]
-    {os-distribution = "centos"}
-  ["clang-devel" "llvm-devel" "zlib-devel" "redhat-rpm-config"]
-    {os-family = "fedora"}
-  ["clang-devel" "llvm-devel" "llvm-static" "zlib-devel"]
-    {os-distribution = "ol" & os-version >= "8"}
-  ["llvm-clang-devel"] {os-family = "suse" | os-family = "opensuse"}
-  ["devel/llvm12"] {os = "freebsd"}
-  ["sys-devel/clang"] {os-distribution = "gentoo"}
+  ["llvm-12" "clang-12"]
+    {os-distribution = "macports" & os = "macos"}
+  ["libclang-12-dev" "libclang-cpp12-dev" "llvm-12-dev" "clang-12"]
+    {os-distribution = "ubuntu" & os-version >= "20.04" & os-version < "20.10"}
+  ["libclang-11-dev" "libclang-cpp11-dev" "llvm-11-dev" "clang-11"]
+    {os-distribution = "ubuntu" & os-version >= "20.10" & os-version < "21.04"}
+  ["libclang-12-dev" "libclang-cpp12-dev" "llvm-12-dev" "clang-12"]
+    {os-distribution = "ubuntu" & os-version >= "21.04" & os-version < "22.10"}
+  ["libclang-11-dev" "libclang-cpp11-dev" "llvm-11-dev" "clang-11"]
+    {os-distribution = "ubuntu" & os-version >= "22.10" & os-version < "23.04"}
+  ["libclang-11-dev" "libclang-cpp11-dev" "llvm-11-dev" "clang-11"]
+    {os-distribution = "debian" & os-version >= "10" & os-version < "12"}
+  ["clang9-devel" "llvm9-devel" "zlib-devel"]
+    {os-distribution = "opensuse-leap" & os-version >= "15.6" & os-version < "16.0"}
+  ["devel/llvm12"]
+    {os = "freebsd"}
+  ["libclang-dev" "llvm-dev" "clang"] {
+    (os-family = "debian" | os-family = "ubuntu") &
+    os-distribution != "debian" & os-distribution != "ubuntu"}
+  ["llvm-core/clang"] {os-distribution = "gentoo"}
+]
+post-messages: [
+  "LLVM 11 not used on this system: clang11-devel is not installable (it requires clang-tools = 11.0.1, which is missing). LLVM 9 is used instead."
+    {os-distribution = "opensuse-leap" & os-version >= "15.6" & os-version < "16.0"}
 ]
 x-ci-accept-failures: [
   "oraclelinux-7" # clang-devel is not available
-  "alpine-3.13" # unavailable system package 'llvm-dev'
-  "alpine-3.14" # unavailable system package 'llvm-dev'
-  "opensuse-15.3" # unavailable system package 'llvm-clang-devel'
+  "macos-homebrew" # no LLVM <= 12 available
+  "archlinux" # no LLVM <= 12 available
+  "ubuntu-24.04" # no LLVM <= 12 available
+  "ubuntu-25.10" # no LLVM <= 12 available
+  "ubuntu-26.04" # no LLVM <= 12 available
+  "debian-12" # no LLVM <= 12 available
+  "debian-13" # no LLVM <= 12 available
+  "debian-testing" # no LLVM <= 12 available
+  "debian-unstable" # no LLVM <= 12 available
+  "fedora-41" # no LLVM <= 12 available
+  "fedora-42" # no LLVM <= 12 available
+  "fedora-43" # no LLVM <= 12 available
+  "fedora-44" # no LLVM <= 12 available
+  "fedora-45" # no LLVM <= 12 available
+  "oraclelinux-8" # no LLVM <= 12 available
+  "oraclelinux-9" # no LLVM <= 12 available
+  "oraclelinux-10" # no LLVM <= 12 available
+  "centos-9" # no LLVM <= 12 available
+  "centos-10" # no LLVM <= 12 available
+  "alpine-3.20" # no LLVM <= 12 available
+  "alpine-3.21" # no LLVM <= 12 available
+  "alpine-3.22" # no LLVM <= 12 available
+  "alpine-3.23" # no LLVM <= 12 available
+  "alpine-3.24" # no LLVM <= 12 available
+  "opensuse-16.0" # no LLVM <= 12 available
+  "opensuse-tumbleweed" # no LLVM <= 12 available
 ]
-synopsis: "Virtual package relying on the installation of llvm and clang libraries (<= 12.0.x)"
-flags: conf
-extra-source "configure.sh" {
+url {
   src:
-    "https://raw.githubusercontent.com/ocaml/opam-source-archives/main/patches/conf-libclang/configure.sh.12"
+    "https://github.com/ocamllibs/conf-libclang/archive/refs/tags/opam.2026-12-04.tar.gz"
   checksum:
-    "sha512=db02fc6eee598041fd019679337eab74dc4180f6e94cfe6099a0b76ca2b10f9695079696ff4ee1b41692db46601211335fda83481dadb33ee65895a3a1369bdd"
+    "sha512=fb96a9d7a65c25410ebbac2802c283c05150db0dc10cbdc4815ad1956d6e5394ccfe81f8e2823c0c8366585ad6bc02f38586137e46f23bf65866bc874adbccfa"
 }
+synopsis: "Virtual package relying on the installation of llvm and clang libraries (<= 12.x)"
