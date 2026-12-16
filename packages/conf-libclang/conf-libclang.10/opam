@@ -2,35 +2,77 @@ opam-version: "2.0"
 maintainer: "Thierry Martinez <martinez@nsup.org>"
 authors: "The LLVM team"
 homepage: "http://llvm.org"
-bug-reports: "https://llvm.org/bugs/"
+bug-reports: "https://github.com/thierry-martinez/conf-libclang"
 license: "MIT"
 build-env: [
   [HOMEBREW_NO_AUTO_UPDATE = "1"]
 ]
 build: [
-  ["bash" "-ex" "configure.sh" version]
+  ["ocamlfind" "ocamlopt" "-package" "unix,stdcompat" "-linkpkg" "-o" "configure" "utils.ml" "configure.ml"]
+  ["./configure" "10"]
 ]
 depends: [
-  "conf-bash" {build}
+  "ocamlfind" {build}
+  "stdcompat" {build & >= "19"}
 ]
 depexts: [
-  ["llvm"] {os-distribution = "homebrew" & os = "macos"}
-  ["llvm"] {os-distribution = "macports" & os = "macos"}
-  ["libclang-dev" "llvm-dev"] {os-family = "debian"}
-  ["clang-dev" "llvm-dev" "clang-static"] {os-distribution = "alpine"}
-  ["clang-devel" "llvm-devel" "llvm-static" "zlib-devel"]
-    {os-distribution = "centos"}
-  ["clang-devel" "llvm-devel" "zlib-devel" "redhat-rpm-config"]
-    {os-family = "fedora"}
-  ["llvm-clang-devel"] {os-family = "suse" | os-family = "opensuse"}
-  ["devel/llvm10"] {os = "freebsd"}
-  ["sys-devel/clang"] {os-distribution = "gentoo"}
+  ["libclang-10-dev" "libclang-cpp10-dev" "llvm-10-dev" "clang-10"]
+    {os-distribution = "ubuntu" & os-version >= "20.04" & os-version < "21.04"}
+  ["libclang-9-dev" "llvm-9-dev" "clang-9"]
+    {os-distribution = "ubuntu" & os-version >= "21.04" & os-version < "22.04"}
+  ["libclang-7-dev" "llvm-7-dev" "clang-7"]
+    {os-distribution = "debian" & os-version >= "10" & os-version < "11"}
+  ["libclang-9-dev" "llvm-9-dev" "clang-9"]
+    {os-distribution = "debian" & os-version >= "11" & os-version < "12"}
+  ["clang9-devel" "llvm9-devel" "zlib-devel"]
+    {os-distribution = "opensuse-leap" & os-version >= "15.6" & os-version < "16.0"}
+  ["libclang-dev" "llvm-dev" "clang"] {
+    (os-family = "debian" | os-family = "ubuntu") &
+    os-distribution != "debian" & os-distribution != "ubuntu"}
+  ["llvm-core/clang"] {os-distribution = "gentoo"}
 ]
-synopsis: "Virtual package relying on the installation of llvm and clang libraries (any version)"
-flags: conf
-extra-source "configure.sh" {
+x-ci-accept-failures: [
+  "oraclelinux-7" # clang-devel is not available
+  "macos-homebrew" # no LLVM <= 10 available
+  "archlinux" # no LLVM <= 10 available
+  "ubuntu-22.04" # no LLVM <= 10 available
+  "ubuntu-24.04" # no LLVM <= 10 available
+  "ubuntu-25.10" # no LLVM <= 10 available
+  "ubuntu-26.04" # no LLVM <= 10 available
+  "debian-12" # no LLVM <= 10 available
+  "debian-13" # no LLVM <= 10 available
+  "debian-testing" # no LLVM <= 10 available
+  "debian-unstable" # no LLVM <= 10 available
+  "fedora-41" # no LLVM <= 10 available
+  "fedora-42" # no LLVM <= 10 available
+  "fedora-43" # no LLVM <= 10 available
+  "fedora-44" # no LLVM <= 10 available
+  "fedora-45" # no LLVM <= 10 available
+  "oraclelinux-8" # no LLVM <= 10 available
+  "oraclelinux-9" # no LLVM <= 10 available
+  "oraclelinux-10" # no LLVM <= 10 available
+  "centos-9" # no LLVM <= 10 available
+  "centos-10" # no LLVM <= 10 available
+  "alpine-3.20" # no LLVM <= 10 available
+  "alpine-3.21" # no LLVM <= 10 available
+  "alpine-3.22" # no LLVM <= 10 available
+  "alpine-3.23" # no LLVM <= 10 available
+  "alpine-3.24" # no LLVM <= 10 available
+  "opensuse-16.0" # no LLVM <= 10 available
+  "opensuse-tumbleweed" # no LLVM <= 10 available
+  "freebsd" # no LLVM <= 10 available
+]
+extra-source "configure.ml" {
   src:
-    "https://raw.githubusercontent.com/ocaml/opam-source-archives/main/patches/conf-libclang/configure.sh.10"
+    "https://raw.githubusercontent.com/thierry-martinez/conf-libclang/opam.2026-12-04/configure.ml"
   checksum:
-    "sha512=8c95b2f06ce5bc161fd68ff8f8ddc0b9b7ea1a318732b79e4131d0adf9222662dd95a60becf28ef5db83fecf1081266a6ccf128864c019571948a232ba18fe82"
+    "sha512=d559c5d99be7398c2da7a7a490ce1511dd00155cf63f011ffa01a006281fb82a6501118cd9ccd79b4fd3be39e53ee51adb4a7a86c83e09ddc0ac819d992857ef"
 }
+extra-source "utils.ml" {
+  src:
+    "https://raw.githubusercontent.com/thierry-martinez/conf-libclang/opam.2026-12-04/utils.ml"
+  checksum:
+    "sha512=7c6fc56abc8ee9b85b787aaee8b28b54087c4af748b15c3c03de5dbcd253ade2e52930e0b180b883364c7302de000b2f37f9171b687868c7c52b77ced1cb00eb"
+}
+synopsis: "Virtual package relying on the installation of llvm and clang libraries (<= 10.x)"
+flags: conf

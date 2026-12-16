@@ -1,0 +1,99 @@
+opam-version: "2.0"
+maintainer: "Thierry Martinez <martinez@nsup.org>"
+authors: "The LLVM team"
+homepage: "http://llvm.org"
+bug-reports: "https://github.com/thierry-martinez/conf-libclang"
+license: "MIT"
+build-env: [
+  [HOMEBREW_NO_AUTO_UPDATE = "1"]
+]
+build: [
+  ["ocamlfind" "ocamlopt" "-package" "unix,stdcompat" "-linkpkg" "-o" "configure" "utils.ml" "configure.ml"]
+  ["./configure" "20"]
+]
+depends: [
+  "ocamlfind" {build}
+  "stdcompat" {build & >= "19"}
+]
+depexts: [
+  ["llvm@20"]
+    {os-distribution = "homebrew" & os = "macos"}
+  ["llvm-20" "clang-20"]
+    {os-distribution = "macports" & os = "macos"}
+  ["llvm20" "clang20"]
+    {os-distribution = "arch"}
+  ["libclang-18-dev" "libclang-cpp18-dev" "llvm-18-dev" "clang-18"]
+    {os-distribution = "ubuntu" & os-version >= "20.04" & os-version < "20.10"}
+  ["libclang-11-dev" "libclang-cpp11-dev" "llvm-11-dev" "clang-11"]
+    {os-distribution = "ubuntu" & os-version >= "20.10" & os-version < "21.04"}
+  ["libclang-12-dev" "libclang-cpp12-dev" "llvm-12-dev" "clang-12"]
+    {os-distribution = "ubuntu" & os-version >= "21.04" & os-version < "21.10"}
+  ["libclang-13-dev" "libclang-cpp13-dev" "llvm-13-dev" "clang-13"]
+    {os-distribution = "ubuntu" & os-version >= "21.10" & os-version < "22.04"}
+  ["libclang-15-dev" "libclang-cpp15-dev" "llvm-15-dev" "clang-15"]
+    {os-distribution = "ubuntu" & os-version >= "22.04" & os-version < "23.04"}
+  ["libclang-16-dev" "libclang-cpp16-dev" "llvm-16-dev" "clang-16"]
+    {os-distribution = "ubuntu" & os-version >= "23.04" & os-version < "23.10"}
+  ["libclang-17-dev" "libclang-cpp17-dev" "llvm-17-dev" "clang-17"]
+    {os-distribution = "ubuntu" & os-version >= "23.10" & os-version < "24.04"}
+  ["libclang-20-dev" "libclang-cpp20-dev" "llvm-20-dev" "clang-20"]
+    {os-distribution = "ubuntu" & os-version >= "24.04" & os-version < "24.10"}
+  ["libclang-19-dev" "libclang-cpp19-dev" "llvm-19-dev" "clang-19"]
+    {os-distribution = "ubuntu" & os-version >= "24.10" & os-version < "25.04"}
+  ["libclang-20-dev" "libclang-cpp20-dev" "llvm-20-dev" "clang-20"]
+    {os-distribution = "ubuntu" & os-version >= "25.04"}
+  ["libclang-13-dev" "libclang-cpp13-dev" "llvm-13-dev" "clang-13"]
+    {os-distribution = "debian" & os-version >= "10" & os-version < "11"}
+  ["libclang-19-dev" "libclang-cpp19-dev" "llvm-19-dev" "clang-19"]
+    {os-distribution = "debian" & os-version >= "11" & os-version < "14"}
+  ["clang-devel" "llvm-devel" "llvm-static" "zlib-devel" "redhat-rpm-config"]
+    {os-distribution = "fedora" & os-version >= "41" & os-version < "43"}
+  ["clang20-devel" "llvm20-devel" "llvm20-static" "zlib-devel" "redhat-rpm-config"]
+    {os-distribution = "fedora" & os-version >= "43"}
+  ["clang17-dev" "clang17-static" "clang17-extra-tools" "llvm17-dev" "llvm17-static" "llvm17-gtest"]
+    {os-distribution = "alpine" & os-version >= "3.20" & os-version < "3.21"}
+  ["clang19-dev" "clang19-static" "clang19-extra-tools" "llvm19-dev" "llvm19-static" "llvm19-gtest"]
+    {os-distribution = "alpine" & os-version >= "3.21" & os-version < "3.22"}
+  ["clang20-dev" "clang20-static" "clang20-extra-tools" "llvm20-dev" "llvm20-static" "llvm20-gtest"]
+    {os-distribution = "alpine" & os-version >= "3.22"}
+  ["clang19-devel" "llvm19-devel" "zlib-devel"]
+    {os-distribution = "opensuse-leap" & os-version >= "15.6" & os-version < "16.0"}
+  ["clang19-devel" "llvm19-devel" "zlib-ng-compat-devel"]
+    {os-distribution = "opensuse-leap" & os-version >= "16.0"}
+  ["clang20-devel" "llvm20-devel" "zlib-ng-compat-devel"]
+    {os-distribution = "opensuse-tumbleweed"}
+  ["devel/llvm20"]
+    {os = "freebsd"}
+  ["libclang-dev" "llvm-dev" "clang"] {
+    (os-family = "debian" | os-family = "ubuntu") &
+    os-distribution != "debian" & os-distribution != "ubuntu"}
+  ["llvm-core/clang"] {os-distribution = "gentoo"}
+]
+post-messages: [
+  "LLVM 18 not used on this system: clang18 18.1.6 and llvm18 18.1.8 are inconsistent (ClangConfig.cmake requires LLVM 18.1.6 exactly). LLVM 17 is used instead."
+    {os-distribution = "alpine" & os-version >= "3.20" & os-version < "3.21"}
+]
+x-ci-accept-failures: [
+  "oraclelinux-7" # clang-devel is not available
+  "debian-testing" # no LLVM <= 20 available
+  "debian-unstable" # no LLVM <= 20 available
+  "oraclelinux-8" # no LLVM <= 20 available
+  "oraclelinux-9" # no LLVM <= 20 available
+  "oraclelinux-10" # no LLVM <= 20 available
+  "centos-9" # no LLVM <= 20 available
+  "centos-10" # no LLVM <= 20 available
+]
+extra-source "configure.ml" {
+  src:
+    "https://raw.githubusercontent.com/thierry-martinez/conf-libclang/opam.2026-12-04/configure.ml"
+  checksum:
+    "sha512=d559c5d99be7398c2da7a7a490ce1511dd00155cf63f011ffa01a006281fb82a6501118cd9ccd79b4fd3be39e53ee51adb4a7a86c83e09ddc0ac819d992857ef"
+}
+extra-source "utils.ml" {
+  src:
+    "https://raw.githubusercontent.com/thierry-martinez/conf-libclang/opam.2026-12-04/utils.ml"
+  checksum:
+    "sha512=7c6fc56abc8ee9b85b787aaee8b28b54087c4af748b15c3c03de5dbcd253ade2e52930e0b180b883364c7302de000b2f37f9171b687868c7c52b77ced1cb00eb"
+}
+synopsis: "Virtual package relying on the installation of llvm and clang libraries (<= 20.x)"
+flags: conf
