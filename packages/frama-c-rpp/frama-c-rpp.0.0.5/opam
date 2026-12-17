@@ -1,0 +1,44 @@
+opam-version: "2.0"
+synopsis:
+  "RPP plugin of Frama-C for writing and proving relational properties"
+description: """\
+RPP lets user write relational properties, that is properties that relate
+the state of the program during several execution of the same or different
+functions. It performs a code and specification transformation called
+self-composition to obtain a new C+ACSL program whose correctness
+(proved with WP) implies the validity of the relational property on
+the original code."""
+maintainer: "virgile.prevosto@cea.fr"
+authors: "Lionel Blatter"
+license: "LGPL-2.1-only"
+homepage: "https://frama-c.com/fc-plugins/rpp.html"
+bug-reports: "https://git.frama-c.com/pub/rpp/-/issues"
+depends: [
+  "dune" {>= "3.15"}
+  "frama-c" {>= "34.0~" & < "35.0~"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "--promote-install-files=false"
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+  ["dune" "install" "-p" name "--create-install-files" name]
+]
+dev-repo: "git+https://git.frama-c.com/pub/rpp.git"
+url {
+  src: "https://git.frama-c.com/pub/rpp/-/archive/0.0.5/rpp-0.0.5.tar.bz2"
+  checksum: [
+    "md5=4cf729eb6f78dd49be1bed4fe39ef200"
+    "sha512=5d530e442e4fc6def9744251208feb7e7559da9989e6151c34123941f33015ec87792f6643feebd63a4843ef61264562b61c83b0d33f13cd8192310586a94e9d"
+  ]
+}
