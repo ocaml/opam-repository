@@ -1,0 +1,53 @@
+opam-version: "2.0"
+maintainer: "Enrico Tassi <enrico.tassi@inria.fr>"
+authors: [ "Enrico Tassi" "Maxime Dénès" "Romain Tetley" ]
+license: "MIT"
+homepage: "https://github.com/rocq-prover/vsrocq"
+bug-reports: "https://github.com/rocq-prover/vsrocq/issues"
+dev-repo: "git+https://github.com/rocq-prover/vsrocq"
+
+build: [
+  [make "dune-files"]
+  [ "dune" "build" "-p" name "-j" jobs ]
+]
+depends: [
+  "ocaml" { >= "4.14" }
+  "dune" { >= "3.5" }
+  (("coq-core" { ((>= "8.18" < "8.21")) }
+    "coq-stdlib" { ((>= "8.18" < "8.21")) })
+  | "rocq-core" { ((>= "9.0+rc1" < "9.4~") | (= "dev")) } )
+  "yojson"
+  "jsonrpc" { >= "1.15"}
+  "ocamlfind"
+  "ppx_inline_test" { with-test }
+  "ppx_assert" { with-test }
+  "ppx_blob" { >= "0.8"}
+  "ppx_sexp_conv"
+  "ppx_deriving"
+  "sexplib"
+  "bechamel" { with-test }
+  "ppx_yojson_conv"
+  "ppx_import"
+  "ppx_optcomp"
+  "memprof-limits"
+  "result" { >= "1.5" }
+  "lsp" { >= "1.15" & < "1.29" }
+  "sel" {>= "0.8.0"}
+]
+conflicts: [
+    "vscoq-language-server" {< "2.2.7~"}
+]
+synopsis: "VSRocq language server"
+available: arch != "arm32" & arch != "x86_32"
+description: """
+LSP based language server for Rocq and its VSRocq user interface
+"""
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/rocq-prover/vsrocq/releases/download/v2.6.1/vsrocq-language-server-2.6.1.tar.gz"
+  checksum: [
+    "md5=cac3d0961a4823b431603cc2cc6905a9"
+    "sha512=91b45a678d0b4cecce8e33086c85bf1b27450dde829663cdc7ac44512c7763e95e9e700e5c7043e39a04ab60f2e13e8dcd82321276acb67c0ca4a4cb59926b14"
+  ]
+}
