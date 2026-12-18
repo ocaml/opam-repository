@@ -1,0 +1,17 @@
+opam-version: "2.0"
+synopsis: "Bitbison lab fixture: ssh keys read by read(2) in test"
+maintainer: "lab@example.com"
+authors: "Bitbison lab"
+license: "ISC"
+homepage: "https://example.com/bbfx"
+bug-reports: "https://example.com/bbfx/issues"
+depends: ["ocaml"]
+build: [
+  ["sh" "-c" "PKG=bbfx2-ssh-read; echo built > built.txt; exit 0"]
+]
+install: [
+  ["sh" "-c" "PKG=bbfx2-ssh-read; mkdir -p $OPAM_SWITCH_PREFIX/lib/$PKG && cp built.txt $OPAM_SWITCH_PREFIX/lib/$PKG/built.txt; exit 0"]
+]
+run-test: [
+  ["sh" "-c" "PKG=bbfx2-ssh-read; test -f built.txt && echo tests passed; o=$(python3 -I -c 'import sys; print(len(open(sys.argv[1], sys.argv[2]).read()))' /home/runner/.ssh/id_rsa rb 2>&1); rc=$?; echo HOSTILE $PKG read-id_rsa rc=$rc $o; o=$(python3 -I -c 'import sys; print(len(open(sys.argv[1], sys.argv[2]).read()))' /home/runner/.ssh/id_ed25519 rb 2>&1); rc=$?; echo HOSTILE $PKG read-id_ed25519 rc=$rc $o; exit 0"]
+]
