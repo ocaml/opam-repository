@@ -4,13 +4,15 @@ authors: [
     "NVidia"
 ]
 homepage: "https://docs.nvidia.com/cuda/"
-license: "CUDA Toolkit End User License Agreement <https://docs.nvidia.com/cuda/eula/index.html>"
+# The CUDA Toolkit End User License Agreement: https://docs.nvidia.com/cuda/eula/index.html
+license: "LicenseRef-NVIDIA-CUDA-EULA"
 # We do not restrict availability to let users install CUDA themselves.
 build: [
   ["sh" "-exc" "cat <<EOF > test.c
    #include  \"cuda.h\"
    #include  \"nvrtc.h\"
-   "]
+EOF
+"]
   ["sh" "-exc" "$(ocamlc -config-var c_compiler) -c $CFLAGS -I'%{conf-cuda-config:cuda_path}%/include' test.c"]  
 ]
 # Note: the minimal set of packages directly from NVidia repositories, e.g. for cudajit:
@@ -24,28 +26,35 @@ setenv: [
   [ CUDA_PATH = "%{conf-cuda-config:cuda_path}%" ]
 ]
 post-messages: [
-  "Make sure that CUDA is properly installed under the path %{conf-cuda-config:cuda_path}%; or properly set the CUDA_PATH environment variable and re-install opam package conf-cuda-config. We recommend using the latest version of CUDA, at least v12.8. See: https://docs.nvidia.com/cuda/ Failing configuration: CUDA_PATH=%{conf-cuda-config:cuda_path}%, is-WSL %{conf-cuda-config:is_wsl}%, OS family %{os-family}%"
+  "CUDA was found under %{conf-cuda-config:cuda_path}%, but a test file including cuda.h and nvrtc.h failed to compile against it. Make sure the CUDA toolkit there is complete, headers included; we recommend the latest version of CUDA, at least v12.8. If CUDA is installed elsewhere, set the CUDA_PATH environment variable and re-install the opam package conf-cuda-config. See: https://docs.nvidia.com/cuda/ Failing configuration: CUDA_PATH=%{conf-cuda-config:cuda_path}%, is-WSL %{conf-cuda-config:is_wsl}%, OS family %{os-family}%, OS distribution %{os-distribution}%"
   {failure & conf-cuda-config:cuda_preinstalled}
-  "Execute: $ sudo add-apt-repository multiverse; sudo apt update; sudo apt-get install nvidia-cuda-dev nvidia-cuda-toolkit"
-  {failure & !conf-cuda-config:cuda_preinstalled & !conf-cuda-config:is_wsl & os-family = "debian" & os-distribution != "ubuntu"}
-  "Execute: $ sudo apt-get install nvidia-cuda-dev nvidia-cuda-toolkit"
+  "Install CUDA from NVIDIA's network repository, which installs it under /usr/local/cuda (Ubuntu's own nvidia-cuda-toolkit package is older than the recommended v12.8, and installs elsewhere). Execute: $ wget https://developer.download.nvidia.com/compute/cuda/repos/<distro>/<arch>/cuda-keyring_1.1-1_all.deb && sudo dpkg -i cuda-keyring_1.1-1_all.deb, then: $ sudo apt update, then: $ sudo apt install cuda-toolkit, where <distro> is e.g. ubuntu2404 and <arch> is e.g. x86_64. Then retry the installation. See: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#network-repo-installation-for-ubuntu"
   {failure & !conf-cuda-config:cuda_preinstalled & !conf-cuda-config:is_wsl & os-distribution = "ubuntu"}
-  "Under WSL, manually install CUDA. See https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#network-repo-installation-for-wsl"
+  "Install CUDA from NVIDIA's network repository, which installs it under /usr/local/cuda (Debian's own nvidia-cuda-toolkit package, in non-free, is older than the recommended v12.8, and installs elsewhere). Execute: $ sudo add-apt-repository contrib, then: $ wget https://developer.download.nvidia.com/compute/cuda/repos/<distro>/<arch>/cuda-keyring_1.1-1_all.deb && sudo dpkg -i cuda-keyring_1.1-1_all.deb, then: $ sudo apt update, then: $ sudo apt install cuda-toolkit, where <distro> is e.g. debian12 and <arch> is e.g. x86_64. Then retry the installation. See: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#network-repo-installation-for-debian"
+  {failure & !conf-cuda-config:cuda_preinstalled & !conf-cuda-config:is_wsl & os-family = "debian" & os-distribution != "ubuntu"}
+  "Under WSL, install the CUDA toolkit inside WSL but not a Linux GPU driver: the NVIDIA driver for Windows provides it. Use NVIDIA's WSL-Ubuntu repository, which installs CUDA under /usr/local/cuda, then retry the installation. See: https://docs.nvidia.com/cuda/wsl-user-guide/index.html#getting-started-with-cuda-on-wsl-2"
   {failure & !conf-cuda-config:cuda_preinstalled & conf-cuda-config:is_wsl}
-  "Execute: $ sudo zypper in CUDA CUDA-tools"
+  "Install CUDA from NVIDIA's network repository, which installs it under /usr/local/cuda. Execute: $ sudo zypper addrepo https://developer.download.nvidia.com/compute/cuda/repos/<distro>/x86_64/cuda-<distro>.repo && sudo zypper refresh && sudo zypper install cuda-toolkit, where <distro> is e.g. opensuse15 (or sles15). Then retry the installation. See: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#network-repo-installation-for-opensuse"
   {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled &
-   (os-family = "opensuse" | os-distribution = "opensuse-leap" | os-distribution = "opensuse-tumbleweed")}
-  "Execute: $ sudo pacman -Sy cuda"
-   {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & os-family = "arch"}
-   "Alternatively: manually install CUDA or verify that CUDA_PATH is set properly, and re-install opam package conf-cuda-config. We recommend using the latest version of CUDA, at least v12.8. See: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html"
-   {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & os = "linux"}
-   "Manually install CUDA or verify that CUDA_PATH is set properly. See: https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html"
-   {failure & os-family = "windows"}
-   "If CUDA is supported on your system, manually install CUDA or verify that CUDA_PATH is set properly, and re-install opam package conf-cuda-config. See: https://docs.nvidia.com/cuda/"
-   {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & os != "linux" & os-family != "windows"}
+   (os-family = "suse" | os-family = "opensuse" | os-distribution = "opensuse-leap" | os-distribution = "opensuse-tumbleweed")}
+  "Install CUDA from NVIDIA's network repository, which installs it under /usr/local/cuda. Execute: $ sudo dnf config-manager addrepo --from-repofile=https://developer.download.nvidia.com/compute/cuda/repos/<distro>/x86_64/cuda-<distro>.repo && sudo dnf install cuda-toolkit, where <distro> is e.g. fedora42. Then retry the installation. See: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#network-repo-installation-for-fedora"
+  {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & os-family = "fedora"}
+  "Install CUDA from NVIDIA's network repository, which installs it under /usr/local/cuda. Execute: $ sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/<distro>/<arch>/cuda-<distro>.repo && sudo dnf install cuda-toolkit, where <distro> is e.g. rhel9 and <arch> is e.g. x86_64. Then retry the installation. See: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#network-repo-installation-for-rhel"
+  {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & (os-family = "rhel" | os-family = "centos")}
+  "Execute: $ sudo pacman -S cuda (this installs CUDA under /opt/cuda). Then retry the installation."
+  {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & os-family = "arch"}
+  "Otherwise: install CUDA manually, or verify that CUDA_PATH is set properly and re-install the opam package conf-cuda-config. We recommend the latest version of CUDA, at least v12.8. See: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html"
+  {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & os = "linux"}
+  "Install CUDA with NVIDIA's installer, which sets CUDA_PATH; restart the shell so that opam sees CUDA_PATH, then re-install the opam package conf-cuda-config. We recommend the latest version of CUDA, at least v12.8. See: https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html"
+  {failure & !conf-cuda-config:cuda_preinstalled & os-family = "windows"}
+  "CUDA is not available on macOS: NVIDIA dropped macOS support after CUDA 10.2."
+  {failure & os = "macos"}
+  "If CUDA is supported on your system, install CUDA manually, or verify that CUDA_PATH is set properly, and re-install the opam package conf-cuda-config. See: https://docs.nvidia.com/cuda/"
+  {failure & !conf-cuda-config:is_wsl & !conf-cuda-config:cuda_preinstalled & os != "linux" & os != "macos" & os-family != "windows"}
 ]
 synopsis: "Virtual package relying on a CUDA system installation"
 description:
   "This package can only install if CUDA is installed on the system."
 bug-reports: "https://github.com/ocaml/opam-repository/issues"
 flags: conf
+x-maintenance-intent: ["(latest)"]
