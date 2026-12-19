@@ -1,0 +1,39 @@
+opam-version: "2.0"
+synopsis: "Daily notes as plain text files with optional encryption"
+description:
+  "duras keeps one note per day as a plain text file, YYYY/MM/YYYY-MM-DD.dn, with search, tags, a static website, and optional encryption with GnuPG. The manual page duras(1) documents every command."
+maintainer: ["Sergiy Duras <sergiy@duras.org>"]
+authors: ["Sergiy Duras <sergiy@duras.org>"]
+license: "ISC"
+tags: ["note-taking" "note-keeping" "plain-text" "sigline" "encryption"]
+homepage: "https://codeberg.org/duras/duras"
+bug-reports: "https://codeberg.org/duras/duras/issues"
+depends: [
+  "dune" {>= "3.18"}
+  "ocaml" {>= "5.5.0"}
+  "conf-mingw-w64-gcc-x86_64" {os = "win32"}
+  "odoc" {with-doc & >= "3.2.1"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://codeberg.org/duras/duras.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src: "https://codeberg.org/duras/duras/releases/download/v3.0.2/duras-3.0.2.tar.gz"
+  checksum: [
+    "sha256=44ba8aaa783ee7f991bce30f721f31020f2f59b219d3b76c53ba75792f34ca5e"
+    "sha512=38b6028a1543c58f13e394da37f69aac7c24b579cfa74e9d5ad56ac41f9504aaa704dfe301719b413855a8cce1c78d6adda66f555c40ade70c5b9857b12b2569"
+  ]
+}
