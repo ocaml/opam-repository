@@ -1,0 +1,50 @@
+opam-version: "2.0"
+synopsis: "Pure OCaml Neo4j Bolt protocol client with TLS support (Eio)"
+description:
+  "A pure OCaml implementation of the Neo4j Bolt protocol using Eio for direct-style async I/O. Supports bolt://, bolt+s:// and bolt+ssc:// connection schemes; TLS uses tls-eio and the system CA certificates."
+maintainer: ["Jeongshik Yoon <yousleepwhen@gmail.com>"]
+authors: ["Jeongshik Yoon <yousleepwhen@gmail.com>"]
+license: "MIT"
+homepage: "https://github.com/jeong-sik/ocaml-neo4j-bolt"
+doc: "https://jeong-sik.github.io/ocaml-neo4j-bolt"
+bug-reports: "https://github.com/jeong-sik/ocaml-neo4j-bolt/issues"
+depends: [
+  "ocaml" {>= "5.0"}
+  "dune" {>= "3.13"}
+  "neo4j_bolt_common" {= version}
+  "neo4j_packstream" {= version}
+  "eio" {>= "1.0"}
+  "eio_main" {>= "1.0"}
+  "tls" {>= "1.0.0"}
+  "tls-eio" {>= "1.0.0"}
+  "ca-certs" {>= "1.0.0"}
+  "x509" {>= "1.0.0"}
+  "domain-name" {>= "0.4.0"}
+  "ipaddr" {>= "5.0.0"}
+  "mirage-crypto-rng" {>= "1.2.0"}
+  "yojson" {>= "2.0"}
+  "ptime" {with-test}
+  "alcotest" {with-test}
+  "bisect_ppx" {with-test & >= "2.8"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/jeong-sik/ocaml-neo4j-bolt.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src: "https://github.com/jeong-sik/ocaml-neo4j-bolt/archive/refs/tags/v0.6.0.tar.gz"
+  checksum: "sha256=28ee4eab1ae32e3ec65ba537b2303c017755d3d88ea23c5d38d5cb0e90303597"
+}
