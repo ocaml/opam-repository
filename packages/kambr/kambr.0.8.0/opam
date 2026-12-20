@@ -1,0 +1,45 @@
+opam-version: "2.0"
+synopsis: "Vector-first language for predictable SIMD"
+description: """
+Kambr makes predicated SIMD execution a first-class language construct.
+Tines mark the lanes that take part in each calculation. A sweep selects the result
+for each lane on native CPUs and the WebAssembly SIMD virtual machine."""
+maintainer: ["Kieran Hannigan"]
+authors: ["Kieran Hannigan"]
+license: "LicenseRef-MIT-SLOP"
+homepage: "https://kambr.over-yonder.tech"
+bug-reports: "https://github.com/overyonder/kambr/issues"
+depends: [
+  "dune" {>= "3.20"}
+  "ocaml" {>= "5.1.0"}
+  "base-unix"
+  "menhir" {>= "20231231"}
+  "ppx_deriving" {>= "6.0.0"}
+  "js_of_ocaml" {>= "6.0.0"}
+  "js_of_ocaml-ppx" {>= "6.0.0"}
+  "cmdliner" {>= "1.2.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/overyonder/kambr.git"
+url {
+  src: "https://github.com/overyonder/kambr/releases/download/v0.8.0/kambr-0.8.0.tar.gz"
+  checksum: [
+    "sha256=0cbb1f935bbb76d166631fd3fccbea195327fe624139e207926987af83bb4110"
+    "sha512=11153d51087b540c0b5641a9536ecc2ebf47f57d0164eeeda591b279e0980467967eed4d576498dc8fb4d776cd6d21c60052c419397e2063d7c8be0919fcfb1d"
+  ]
+}
+x-maintenance-intent: ["(latest)"]
