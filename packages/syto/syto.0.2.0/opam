@@ -1,0 +1,39 @@
+opam-version: "2.0"
+synopsis: "POSIX fnmatch(3) pattern matching for file names and paths"
+description:
+  "syto matches file names and paths against shell wildcard patterns in the notation of POSIX fnmatch(3): *, ?, bracket expressions with ranges and character classes, and backslash escapes. Flags select path-aware matching (PATHNAME), hidden-name rules (PERIOD), literal backslashes (NOESCAPE), ASCII case folding (CASEFOLD) and ** globstar components (GLOBSTAR). Patterns and names are read as UTF-8, and an invalid pattern is reported as a typed error with its byte offset. syto depends only on the OCaml standard library."
+maintainer: ["Sergiy Duras <sergiy@duras.org>"]
+authors: ["Sergiy Duras <sergiy@duras.org>"]
+license: "ISC"
+homepage: "https://codeberg.org/duras/syto"
+bug-reports: "https://codeberg.org/duras/syto/issues"
+depends: [
+  "dune" {>= "3.0"}
+  "ocaml" {>= "4.14"}
+  "alcotest" {with-test & >= "1.7"}
+  "mdx" {with-test & >= "2.3.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://codeberg.org/duras/syto.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src: "https://codeberg.org/duras/syto/releases/download/0.2.0/syto-0.2.0.tar.gz"
+  checksum: [
+    "sha256=d6c62232e039f20248ca0d5262fa7accb8c6233305de94ee310cd8104a453d18"
+    "sha512=60291069d455912ff3bd0b0c4a612186111bd6a2e5c2cf7018128cf54052803476b91fbfeb8ab1fc63b7e86284f0fb51d5db4ef16bd27e5964e08a10dc4247ee"
+  ]
+}
