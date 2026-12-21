@@ -1,0 +1,36 @@
+opam-version: "2.0"
+synopsis: "The herdtools suite for simulating and studying weak memory models"
+maintainer: "Luc Maranget <Luc.Maranget@inria.fr>"
+authors: [
+  "Luc Maranget <Luc.Maranget@inria.fr>"
+  "Jade Alglave <j.alglave@ucl.ac.uk>"
+]
+homepage: "https://diy.inria.fr/"
+bug-reports: "https://github.com/herd/herdtools7/issues/"
+doc: "https://diy.inria.fr/doc/index.html"
+dev-repo: "git+https://github.com/herd/herdtools7.git"
+license: "CECILL-B"
+build: [
+  [make "Version.ml" "PREFIX=%{prefix}%"]
+  ["dune" "build" "-j" jobs "-p" "herdtools7,aslref"
+    "herdtools7.install" "asllib/aslref.install"]
+]
+depends: [
+  "ocaml" {>= "4.14.0"}
+  "dune" {>= "3.14.0"}
+  "menhir" {>= "20231231"}
+  "zarith" {>= "1.13"}
+  "conf-which"
+  "logs"
+  "conf-python-3" {>= "9.0.0" & with-test}
+  "conf-gcc" {with-test}
+]
+conflicts: ["ocaml-option-bytecode-only"]
+available: os-distribution != "msys2"
+url {
+  src: "https://github.com/herd/herdtools7/archive/refs/tags/ArmARM-N.a-concurrency.tar.gz"
+  checksum: [
+    "sha256=d0da03ee6aa550ff9fc7c69c7ba2c7b2a72e97389a3b7ddfaebcbde9151bd0aa"
+    "sha512=960a590facb2315392e0504027d853e2a65c9a79230a96c42958ac88243bec1d860e98819ee6ca09c445302e80ebc6a3821fd81fc211bf4d3e3ae43332c285c2"
+  ]
+}
