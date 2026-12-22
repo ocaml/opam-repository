@@ -1,0 +1,37 @@
+opam-version: "2.0"
+synopsis: "Prebuilt Cap'n Proto compiler (capnp.exe) for Windows"
+description: """
+Installs the official prebuilt Windows tools from capnproto.org (capnp.exe,
+capnpc-c++.exe, capnpc-capnp.exe) into the switch's bin directory.
+
+Neither Cygwin nor MSYS2's mingw64 environment packages Cap'n Proto, so this
+package provides capnp on Windows for conf-capnproto. The executables are
+32-bit and import only Windows system DLLs, so they run with any Windows
+toolchain."""
+maintainer: "Mark Elvers <mark.elvers@tunbury.org>"
+authors: [
+  "Sandstorm Development Group, Inc."
+  "Cloudflare, Inc."
+  "other contributors"
+]
+license: "MIT"
+homepage: "https://capnproto.org/"
+bug-reports: "https://github.com/ocaml/opam-repository/issues"
+dev-repo: "git+https://github.com/capnproto/capnproto.git"
+available: os = "win32"
+build: [
+  ["unzip" "-q" "capnproto-c++-win32.zip" "capnproto-tools-win32-%{version}%/*"]
+]
+install: [
+  ["cp" "capnproto-tools-win32-%{version}%/capnp.exe" "%{bin}%/capnp.exe"]
+  ["cp" "capnproto-tools-win32-%{version}%/capnpc-c++.exe" "%{bin}%/capnpc-c++.exe"]
+  ["cp" "capnproto-tools-win32-%{version}%/capnpc-capnp.exe" "%{bin}%/capnpc-capnp.exe"]
+]
+extra-source "capnproto-c++-win32.zip" {
+  src: "https://capnproto.org/capnproto-c++-win32-1.5.0.zip"
+  checksum: [
+    "sha256=21501909dc051347563d4e83394eb848204f558e959501c8061dbeaaf0651988"
+    "sha512=c3a192372cd3918a6c8bde2a4db79e864313f4a412b234963db265c8f8fd8444c71aa6a090d16a7373dc1a27dc15385e16f73a683024e30b33a25a5272e1a7a7"
+  ]
+}
+x-maintenance-intent: ["(latest)"]
