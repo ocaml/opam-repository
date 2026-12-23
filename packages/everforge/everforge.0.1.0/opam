@@ -1,0 +1,54 @@
+opam-version: "2.0"
+synopsis:
+  "World of Warcraft: Forever as a library: game data, rules, tooltips and character sheets"
+description:
+  "everforge is World of Warcraft: Forever as a pure library, the shared foundation for sims, talent calculators, character planners, guide sites and bots. Classes, races, every rank of every player spell, talents and curated items, sets and enchants under Blizzard's own IDs; the game's formulas; tooltips rendered as the client prints them; talent build checks and the character sheet. Read from the official client and checked against thousands of real Forever characters. No I/O, no global state. The same code, compiled to JavaScript with Melange, is the npm package everforge for Node and browsers. The game's icons and art ship with it (library everforge.assets). Unofficial fan project; game data and art are Blizzard Entertainment's."
+maintainer: ["Anonyfox <max@anonyfox.com>"]
+authors: ["Anonyfox <max@anonyfox.com>"]
+license: "MIT"
+tags: [
+  "wow"
+  "world-of-warcraft"
+  "warcraft"
+  "wow-forever"
+  "theorycraft"
+  "simulation"
+  "talents"
+  "tooltips"
+  "game-data"
+]
+homepage: "https://github.com/Anonyfox/everforge"
+bug-reports: "https://github.com/Anonyfox/everforge/issues"
+depends: [
+  "ocaml" {>= "5.3"}
+  "dune" {>= "3.23"}
+  "dune-site" {>= "3.23"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "--promote-install-files=false"
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+  ["dune" "install" "-p" name "--create-install-files" name]
+]
+dev-repo: "git+https://github.com/Anonyfox/everforge.git"
+x-maintenance-intent: ["(latest)"]
+available: arch != "x86_32" & arch != "arm32"
+url {
+  src: "https://github.com/Anonyfox/everforge/releases/download/v0.1.0/everforge-0.1.0.tar.gz"
+  checksum: [
+    "sha256=d65b247b23f33a8eddb68155784cccf7afe0c1fb380b2cd8627df2cf536fc0ec"
+    "sha512=4d3a19be8490a8efac90f3fa44a0f917864b23389ab35f9985300160d698ccde34d8f204c2fd04c2e16ae92508517d4403f71793f0ec53767383edcb2353cee6"
+  ]
+}
+x-commit-hash: "638ca66d59a4d2ba960aa02f9e80d063e614de1a"
