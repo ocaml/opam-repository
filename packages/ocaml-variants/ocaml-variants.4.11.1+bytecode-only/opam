@@ -19,6 +19,12 @@ flags: compiler
 setenv: CAML_LD_LIBRARY_PATH = "%{lib}%/stublibs"
 conflicts: "relocatable"
 build: [
+  [
+    "sed" "-i.orig" "-e" """/CONFIG_STATUS=/i\
+      echo "$ocaml_cv_cc_vendor" | $EGREP '^gcc-(1[5-9]|[2-9][0-9])-' > /dev/null && \
+      oc_cflags="-std=gnu17 $oc_cflags" && \
+      sed -i.orig 's/compile_file/& ~opt:"-std=gnu17"/' bytecomp/bytelink.ml""" "configure"
+  ]
   ["./configure" "--prefix=%{prefix}%" "--disable-native-compiler"]
     {os != "openbsd" & os != "macos"}
   [
