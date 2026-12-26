@@ -1,0 +1,57 @@
+opam-version: "2.0"
+synopsis: "All the testing an OCaml project needs, in one package"
+description:
+  "Unit, property, golden, HTTP, browser and system tests with one setup and one command. Inline tests sit beside the code and show both sides of a failed comparison; HTTP and browser tests run against your own program, started for them; a release build drops them all."
+maintainer: ["Anonyfox"]
+authors: ["Anonyfox"]
+license: "MIT"
+tags: [
+  "test" "inline-tests" "property-based-testing" "browser" "http" "golden"
+]
+homepage: "https://github.com/fennec-ml/hunt"
+doc: "https://ocaml.org/p/hunt/latest/doc"
+bug-reports: "https://github.com/fennec-ml/hunt/issues"
+depends: [
+  "dune" {>= "3.17"}
+  "ocaml" {>= "5.2"}
+  "base64" {>= "3.5.0"}
+  "digestif" {>= "1.3.0"}
+  "domain-name" {>= "0.4.1"}
+  "eio" {>= "1.2"}
+  "eio_main" {>= "1.2"}
+  "mirage-crypto-rng" {>= "1.2.0"}
+  "ppxlib" {>= "0.36.0"}
+  "ptime" {>= "1.2.0" & with-test}
+  "qcheck-core" {>= "0.25"}
+  "re" {>= "1.11.0"}
+  "tls" {>= "2.0.1"}
+  "tls-eio" {>= "2.0.1"}
+  "x509" {>= "1.0.6" & with-test}
+  "yojson" {>= "2.1.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/fennec-ml/hunt.git"
+# programs under test get a session of their own
+available: os != "win32"
+x-maintenance-intent: ["(latest)"]
+url {
+  src: "https://github.com/fennec-ml/hunt/releases/download/0.1.3/hunt-0.1.3.tar.gz"
+  checksum: [
+    "sha256=879819c3c6a4f6fb285565a345e8b45e57474d42111a6d9edfb8c5070f365904"
+    "sha512=0dc20728dbbd3135a2e52082c95ef73f4ac39f09517b15616406204a7489afce697cf8d6ca53d548a5478ed8f20814e652638f91991cf6dd5045d5ebf6d806f9"
+  ]
+}
