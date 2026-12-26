@@ -1,0 +1,75 @@
+opam-version: "2.0"
+maintainer: "Lukasz Stafiniak <lukstafi@gmail.com>"
+authors: ["Lukasz Stafiniak <lukstafi@gmail.com>"]
+homepage: "https://rocm.docs.amd.com/projects/HIP/"
+bug-reports: "https://github.com/ocaml/opam-repository/issues"
+license: "MIT"
+build: [
+  ["sh" "-exc" """
+    HIP_PREINSTALLED="false"
+    if [ -n "$HIP_PATH" ]; then
+      :
+    elif [ -n "$ROCM_PATH" ]; then
+      HIP_PATH="$ROCM_PATH"
+    elif [ -f "/opt/rocm/include/hip/hip_runtime_api.h" ]; then
+      HIP_PATH="/opt/rocm"
+    elif [ -f "/usr/include/hip/hip_runtime_api.h" ]; then
+      HIP_PATH="/usr"
+    else
+      HIP_PATH="/opt/rocm"
+    fi
+    if [ -f "$HIP_PATH/include/hip/hip_runtime_api.h" ]; then
+      HIP_PREINSTALLED="true"
+    fi
+    cat <<EOF > conf-hip-config.config
+opam-version: "2.0"
+variables {
+  hip_preinstalled: "$HIP_PREINSTALLED"
+  hip_path: "$HIP_PATH"
+}
+EOF
+    """] { os-family != "windows" }
+  # Windows: resolve the SDK from HIP_PATH, then the machine environment in the registry, then the
+  # newest C:\Program Files\AMD\ROCm\*; expose it through an NTFS junction whose path has no
+  # spaces (clang's -I and OCaml's C compiler invocation reject them: ocaml/ocaml#13917).
+  # The junction is re-pointed when the resolved SDK changes, e.g. after an SDK upgrade.
+  ["powershell" "-NoProfile" "-ExecutionPolicy" "Bypass" "-Command" """
+    $ErrorActionPreference = 'Stop'
+    $hp = $env:HIP_PATH
+    if (-not $hp) {
+      $hp = (Get-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment' -Name HIP_PATH -ErrorAction SilentlyContinue).HIP_PATH
+    }
+    if (-not $hp) {
+      $newest = Get-ChildItem -Directory 'C:\\Program Files\\AMD\\ROCm' -ErrorAction SilentlyContinue |
+        Sort-Object { try { [version]$_.Name } catch { [version]'0.0' } } | Select-Object -Last 1
+      if ($newest) { $hp = $newest.FullName }
+    }
+    $pre = 'false'
+    $link = Join-Path $env:LOCALAPPDATA 'hip_path_link'
+    if ($hp) {
+      $hp = $hp.TrimEnd('\\')
+      if (Test-Path (Join-Path $hp 'include\\hip\\hip_runtime_api.h')) { $pre = 'true' }
+      $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+      if ($existing -and ($existing.Target -ne $hp)) { cmd /c rmdir "$link" | Out-Null; $existing = $null }
+      if (-not $existing) { New-Item -ItemType Junction -Path $link -Target $hp | Out-Null }
+      $path = $link.Replace('\\', '/')
+    } else {
+      $path = 'C:/Program Files/AMD/ROCm'
+    }
+    $config = "opam-version: `"2.0`"`nvariables {`n  hip_preinstalled: `"$pre`"`n  hip_path: `"$path`"`n}`n"
+    [System.IO.File]::WriteAllText((Join-Path (Get-Location) 'conf-hip-config.config'), $config)
+    """] { os-family = "windows" }
+]
+post-messages: [
+  "NOTE: no HIP SDK found; assuming HIP will be installed under %{conf-hip-config:hip_path}%"
+  {!conf-hip-config:hip_preinstalled}
+]
+synopsis: "Preparatory steps for the conf-hip package"
+description: """
+Locates the AMD HIP SDK (ROCm on Linux, the HIP SDK on Windows) and exposes its prefix as the
+hip_path variable. Order: the HIP_PATH environment variable, ROCM_PATH, /opt/rocm, then the
+distribution layout under /usr; on Windows, HIP_PATH, the machine environment in the registry,
+then the newest C:\\Program Files\\AMD\\ROCm\\* -- exposed through the space-free junction
+%LOCALAPPDATA%\\hip_path_link."""
+flags: conf
+x-maintenance-intent: ["(latest)"]
