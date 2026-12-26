@@ -1,0 +1,54 @@
+opam-version: "2.0"
+synopsis:
+  "Compiler from OCaml bytecode to C, for WebAssembly with emscripten"
+description:
+  "c_of_ocaml compiles OCaml bytecode executables and plugins to C. Compiled by emscripten together with the OCaml runtime and the C stubs of the program, as ocaml-emcc does, the program then runs as compiled WebAssembly instead of being interpreted by an ocamlrun built for wasm. c_of_ocaml is a fork of js_of_ocaml, whose front-end and optimizer it reuses; it is not maintained by the Ocsigen team. Building it needs neither emscripten nor a C compiler."
+maintainer: ["rboudrouss <r.boudrouss@gmail.com>"]
+authors: [
+  "Ocsigen team <dev@ocsigen.org>" "rboudrouss <r.boudrouss@gmail.com>"
+]
+license: [
+  "GPL-2.0-or-later" "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+]
+homepage: "https://github.com/rboudrouss/C_of_ocaml"
+doc: "https://github.com/rboudrouss/C_of_ocaml#readme"
+bug-reports: "https://github.com/rboudrouss/C_of_ocaml/issues"
+depends: [
+  "dune" {>= "3.20"}
+  "ocaml" {>= "4.13" & < "5.6"}
+  "ppx_devtools-optcomp" {>= "0.1"}
+  "ppxlib" {>= "0.33"}
+  "ocaml-compiler-libs" {>= "v0.12.4"}
+  "sedlex" {>= "3.8.1"}
+  "menhir" {>= "20180523"}
+  "menhirLib"
+  "menhirSdk"
+  "yojson" {>= "2.1"}
+  "odoc" {with-doc}
+]
+dev-repo: "git+https://github.com/rboudrouss/C_of_ocaml.git"
+x-maintenance-intent: ["(latest)"]
+# The executable links the js_of_ocaml-compiler library of this tree, which
+# c_of_ocaml modifies: it is built from these sources, not taken from the
+# js_of_ocaml-compiler package. Only c_of_ocaml.install is read by opam, so
+# nothing is installed under the name of js_of_ocaml-compiler.
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    "%{name}%,js_of_ocaml-compiler"
+    "-j"
+    jobs
+    "%{name}%.install"
+  ]
+]
+url {
+  src:
+    "https://github.com/rboudrouss/C_of_ocaml/archive/refs/tags/0.2.0.tar.gz"
+  checksum: [
+    "sha256=16218a42c05a398600f2325538dec6d5a03aa9f071d7403a75d55c310c4e7121"
+    "sha512=7e3f6eb99e144511d3848594313d4def31b858e26418c45f5aa319c28f2f7475adac5fa2d767c46c2ca12859911caf8e396490a3e1c89be089adcc521d10bae4"
+  ]
+}
