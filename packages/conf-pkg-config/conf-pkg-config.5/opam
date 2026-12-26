@@ -10,6 +10,7 @@ depends: [
    "host-arch-x86_32" {os = "win32" & (os-distribution = "cygwin" | os-distribution = "msys2")} & "conf-mingw-w64-gcc-i686" {os = "win32" & (os-distribution = "cygwin" | os-distribution = "msys2")} & "conf-mingw-w64-pkgconf-i686" {os = "win32" & os-distribution = "msys2"})
 ]
 conflicts: "mingw-w64-shims" {< "1.0.0"}
+depopts: "mingw-w64-shims" {>= "1.0.0"}
 build: [
   ["pkg-config" "--help"] {os != "win32" & !(os = "macos" & os-distribution = "homebrew")}
   ["pkgconf" "--version"] {(os = "win32" & os-distribution != "msys2") | (os = "macos" & os-distribution = "homebrew")}
@@ -21,7 +22,7 @@ build: [
      "x86_64-w64-mingw32-pkgconf" {os = "win32" & os-distribution = "msys2" & host-arch-x86_64:installed}
      "--personality=x86_64-w64-mingw32" {os = "win32" & os-distribution = "cygwin" & host-arch-x86_64:installed}
      "EOL"]
-  ["sh" "./install-shim.sh" name "pkgconf" bin] {os = "win32" & os-distribution = "cygwin"}
+  ["sh" "./install-shim.sh" name "pkgconf" bin] {os = "win32" & os-distribution = "cygwin" & mingw-w64-shims:installed}
 ]
 depexts: [
   ["pkg-config"] {os-family = "debian" | os-family = "ubuntu"}
