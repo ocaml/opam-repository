@@ -1,0 +1,50 @@
+opam-version: "2.0"
+synopsis: "Client for OrderFill, the trading API for quantitative and automated trading"
+description:
+  "OrderFill is infrastructure for quantitative and automated trading: one API to trade brokerage accounts from code, copy trades between accounts, act on TradingView alerts, and follow live prices, positions and fills. This is its OCaml client, built on Eio for OCaml 5: one kept connection, orders over an open socket, retries that never trade twice, and live feeds that reconnect on their own."
+maintainer: ["OrderFill <support@orderfill.trade>"]
+authors: ["OrderFill"]
+license: "LicenseRef-PolyForm-Shield-1.0.0"
+homepage: "https://orderfill.trade"
+doc: "https://docs.orderfill.trade/sdks/ocaml"
+bug-reports: "https://github.com/orderfill/orderfill-ocaml/issues"
+depends: [
+  "dune" {>= "3.16"}
+  "ocaml" {>= "5.1"}
+  "eio" {>= "1.0"}
+  "eio_main" {>= "1.0"}
+  "tls-eio" {>= "2.0.0"}
+  "ca-certs" {>= "1.0.0"}
+  "mirage-crypto-rng" {>= "2.0.0"}
+  "domain-name"
+  "yojson" {>= "2.0"}
+  "ppx_yojson_conv" {>= "v0.16"}
+  "digestif"
+  "base64"
+  "alcotest" {with-test & >= "1.7.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/orderfill/orderfill-ocaml.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/orderfill/orderfill-ocaml/archive/refs/tags/1.0.0.tar.gz"
+  checksum: [
+    "sha256=6f532a3ab017ac95a84fbc56e7de82d24b2276a7fb5ba951dff5bd4434300534"
+    "sha512=9feee9bd002aa565c381afad2a76db5b70564a807715450764347085195e07db734e35015eb5e48eb3788f432aa7a34b45690a1e8818e2e01723a4d83d4767ba"
+  ]
+}
