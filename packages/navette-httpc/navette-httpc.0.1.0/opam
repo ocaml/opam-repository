@@ -1,0 +1,57 @@
+opam-version: "2.0"
+synopsis:
+  "An HTTP client for HTTP/1.1 and HTTP/2, which reuses its connections"
+description:
+  "The client itself, without I/O. To use it, install the package for your concurrency library: navette-eio, navette-lwt or navette-async, which use ocaml-tls, or navette-lwt-ssl, which uses OpenSSL."
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
+authors: ["Jérôme Vouillon"]
+license: "ISC"
+homepage: "https://github.com/ocaml-sdks/navette"
+bug-reports: "https://github.com/ocaml-sdks/navette/issues"
+depends: [
+  "dune" {>= "3.18"}
+  "ocaml" {>= "4.14"}
+  "navette-kit" {= version}
+  "navette-wire" {= version}
+  "bigstringaf" {>= "0.9.0"}
+  "angstrom" {with-test & >= "0.15.0"}
+  "faraday" {with-test & >= "0.8.0"}
+  "tls" {>= "2.1.5"}
+  "x509" {>= "1.2.0"}
+  "mirage-crypto-pk"
+  "domain-name"
+  "ipaddr"
+  "ptime"
+  "camlzip" {>= "1.13"}
+  "decompress" {with-test & >= "1.6.0"}
+  "checkseum" {with-test & >= "0.4.0"}
+  "mirage-crypto-rng" {with-test & >= "1.2.0"}
+  "mirage-crypto-ec" {with-test}
+  "fmt" {with-test}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/ocaml-sdks/navette.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/ocaml-sdks/navette/releases/download/0.1.0/navette-0.1.0.tbz"
+  checksum: [
+    "sha256=e8faae7f634513f0e28483c157c770aeb8c4a757318840f3c2fef43bee669793"
+    "sha512=75f0b431924316431b2ac9844a8fe3ad468218dc558c17691c891a384adb1e355bff687d28c47478185adfdf855947df5c12f5b5237a69edb1cc0bdc4d7e38c4"
+  ]
+}
+x-commit-hash: "e8ca2f63e42e5312485d8892f2fd2860a57de278"

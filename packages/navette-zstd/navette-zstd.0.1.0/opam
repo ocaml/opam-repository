@@ -1,0 +1,54 @@
+opam-version: "2.0"
+synopsis:
+  "Zstandard compression (Content-Encoding: zstd) for httpc and httpd"
+description:
+  "Compresses and decompresses bodies with the C library libzstd, 1.4.0 or later (the build fails with an older one), with any driver. It limits the memory that a compressed body can make the decoder use, to 8 MiB by default, the limit of RFC 9659. It depends on both httpc and httpd, so a program that is only a client installs the server too."
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
+authors: ["Jérôme Vouillon"]
+license: "ISC"
+homepage: "https://github.com/ocaml-sdks/navette"
+bug-reports: "https://github.com/ocaml-sdks/navette/issues"
+depends: [
+  "dune" {>= "3.18"}
+  "ocaml" {>= "4.14"}
+  "dune-configurator" {build}
+  "bigstringaf" {>= "0.9.0"}
+  "navette-httpc" {= version}
+  "navette-httpd" {= version}
+  "conf-zstd" {>= "1.3.8"}
+  "navette-kit" {with-test & = version}
+  "navette-wire" {with-test & = version}
+  "navette-httpc-session" {with-test & = version}
+  "navette-httpd-router" {with-test & = version}
+  "ipaddr" {with-test}
+  "tls" {with-test & >= "2.1.5"}
+  "x509" {with-test & >= "1.2.0"}
+  "ptime" {with-test}
+  "mirage-crypto-rng" {with-test & >= "1.2.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/ocaml-sdks/navette.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/ocaml-sdks/navette/releases/download/0.1.0/navette-0.1.0.tbz"
+  checksum: [
+    "sha256=e8faae7f634513f0e28483c157c770aeb8c4a757318840f3c2fef43bee669793"
+    "sha512=75f0b431924316431b2ac9844a8fe3ad468218dc558c17691c891a384adb1e355bff687d28c47478185adfdf855947df5c12f5b5237a69edb1cc0bdc4d7e38c4"
+  ]
+}
+x-commit-hash: "e8ca2f63e42e5312485d8892f2fd2860a57de278"
