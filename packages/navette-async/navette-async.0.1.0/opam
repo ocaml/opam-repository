@@ -1,0 +1,58 @@
+opam-version: "2.0"
+synopsis: "The HTTP client httpc and server httpd on Async"
+description:
+  "The HTTP client httpc and the HTTP server httpd for programs that use Async, with ocaml-tls for TLS. The libraries are navette-async.httpc (Httpc_async) and navette-async.httpd (Httpd_async)."
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
+authors: ["Jérôme Vouillon"]
+license: "ISC"
+homepage: "https://github.com/ocaml-sdks/navette"
+bug-reports: "https://github.com/ocaml-sdks/navette/issues"
+depends: [
+  "dune" {>= "3.18"}
+  "mtime" {>= "2.0.0"}
+  "ocaml" {>= "4.14"}
+  "navette-httpc" {= version}
+  "navette-httpd" {= version}
+  "tls" {>= "2.1.5"}
+  "async_kernel" {>= "v0.16"}
+  "async_unix" {>= "v0.16"}
+  "core" {>= "v0.16"}
+  "core_unix" {>= "v0.16"}
+  "ipaddr"
+  "bigstringaf"
+  "ca-certs"
+  "mirage-crypto-rng" {>= "1.2.0"}
+  "navette-httpc-session" {with-test & = version}
+  "navette-httpd-router" {with-test & = version}
+  "navette-ws" {with-test & = version}
+  "navette-kit" {with-test & = version}
+  "navette-wire" {with-test & = version}
+  "x509" {with-test & >= "1.2.0"}
+  "ptime"
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test & os != "macos"}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/ocaml-sdks/navette.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/ocaml-sdks/navette/releases/download/0.1.0/navette-0.1.0.tbz"
+  checksum: [
+    "sha256=e8faae7f634513f0e28483c157c770aeb8c4a757318840f3c2fef43bee669793"
+    "sha512=75f0b431924316431b2ac9844a8fe3ad468218dc558c17691c891a384adb1e355bff687d28c47478185adfdf855947df5c12f5b5237a69edb1cc0bdc4d7e38c4"
+  ]
+}
+x-commit-hash: "e8ca2f63e42e5312485d8892f2fd2860a57de278"
