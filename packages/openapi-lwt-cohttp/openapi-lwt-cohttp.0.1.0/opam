@@ -1,0 +1,55 @@
+opam-version: "2.0"
+synopsis: "Backend of openapi-lwt using cohttp-lwt-unix"
+description:
+  "An implementation of the openapi-lwt virtual library, for native programs: cohttp-lwt-unix, with TLS through conduit-lwt-unix and OpenSSL (lwt_ssl), which verify the certificate chain and the host name. Requires ssl >= 0.8.1 (with OpenSSL 4, ssl 0.8.0 fails at startup)."
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
+authors: ["Jérôme Vouillon"]
+license: "ISC"
+tags: ["openapi" "http" "lwt" "cohttp"]
+homepage: "https://github.com/ocaml-sdks/openapi-gen"
+doc: "https://ocaml-sdks.github.io/openapi-gen/"
+bug-reports: "https://github.com/ocaml-sdks/openapi-gen/issues"
+depends: [
+  "ocaml" {>= "4.14"}
+  "dune" {>= "3.18"}
+  "openapi-lwt" {= version}
+  "openapi-runtime" {= version}
+  "cohttp" {>= "6.0.0"}
+  "http" {>= "6.0.0"}
+  "cohttp-lwt" {>= "6.0.0"}
+  "cohttp-lwt-unix" {>= "6.0.0"}
+  "conduit-lwt-unix" {>= "6.1.0"}
+  "lwt_ssl" {>= "1.2.0"}
+  "lwt" {>= "5.7.0"}
+  "uri" {>= "2.0.0"}
+  "odoc" {with-doc}
+]
+conflicts: [
+  "ssl" {< "0.8.1"}
+]
+available: os-distribution != "msys2"
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test & os != "macos"}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/ocaml-sdks/openapi-gen.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/ocaml-sdks/openapi-gen/releases/download/0.1.0/openapi-gen-0.1.0.tbz"
+  checksum: [
+    "sha256=bc2c25392f45250f751f6f538e24febd7635a68869947a5cc92a713a6b55dc26"
+    "sha512=b9e48481c5000c8bfdcb2d63d38e013abdbc83d225592c0b83d9a3e6c3115936de15f63fe33709351090a063031247bdc3a0ded8c5507f31e79326965d35be11"
+  ]
+}
+x-commit-hash: "4e6a3d3066574eacb1d70ce56273b2f5d0ae33c1"
