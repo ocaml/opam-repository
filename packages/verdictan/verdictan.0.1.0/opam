@@ -1,0 +1,33 @@
+opam-version: "2.0"
+synopsis: "Client for the Verdictan gateway and control-plane API"
+description: """
+List resources and send model requests through Verdictan.
+The OCaml client uses the native HTTP transport from the same source archive.
+"""
+maintainer: "support@verdictan.com"
+authors: ["Verdictan"]
+license: "MIT"
+homepage: "https://github.com/verdictan/sdk"
+bug-reports: "https://github.com/verdictan/sdk/issues"
+dev-repo: "git+https://github.com/verdictan/sdk.git"
+depends: [
+  "ocaml" {>= "4.14"}
+  "dune" {>= "3.0"}
+  "conf-libcurl"
+]
+build: [
+  ["cp" "c/bindings.c" "c/verdictan.h" "ocaml/"]
+  ["cp" "c/verdictan.c" "ocaml/http.c"]
+  ["sh" "-c" "sed 's/(names stubs)/(names stubs bindings http)/;s/-lverdictan_http //' ocaml/dune > ocaml/new-dune"]
+  ["mv" "ocaml/new-dune" "ocaml/dune"]
+  ["sh" "-c" "cd ocaml && dune build -p verdictan -j %{jobs}%"]
+  ["sh" "-c" "sed 's|\"_build/|\"ocaml/_build/|g' ocaml/verdictan.install > verdictan.install"]
+]
+available: os != "win32"
+url {
+  src: "https://github.com/verdictan/sdk/archive/refs/tags/v0.1.0.tar.gz"
+  checksum: [
+    "sha256=83ba16c19ebfbe0c829cce09d4b46e0513d0eb9ce1208dea1929e3536b0403f0"
+    "sha512=03c28939af56c3ce691362007d45c86c240494702de1ced789839c409c806f4021ed86a37d39b06955fac6bf9bd0d926b59fc6ff4f8016ac086fea1687d47fbc"
+  ]
+}
