@@ -1,0 +1,136 @@
+opam-version: "2.0"
+license: "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+synopsis: "Official release 4.11.2"
+maintainer: [
+  "David Allsopp <dra27@dra27.uk>"
+  "Florian Angeletti <florian.angeletti@inria.fr>"
+]
+authors: [
+  "Xavier Leroy"
+  "Damien Doligez"
+  "Alain Frisch"
+  "Jacques Garrigue"
+  "Didier Rémy"
+  "Jérôme Vouillon"
+]
+homepage: "https://ocaml.org"
+bug-reports: "https://github.com/ocaml/opam-repository/issues"
+dev-repo: "git+https://github.com/ocaml/ocaml.git#4.11"
+available: !(os = "macos" & arch = "arm64")
+depends: [
+  # This is OCaml 4.11.2
+  "ocaml" {= "4.11.2" & post}
+
+  # General base- packages
+  "base-unix" {post}
+  "base-bigarray" {post}
+  "base-threads" {post}
+
+  # The configuration is determined by which of ocaml-base-compiler or
+  # ocaml-variants is installed. These are installed before this package (they
+  # have a post-dependency on it) so that their versions are available below.
+  ("ocaml-base-compiler" {= "4.11.2"} |
+   "ocaml-variants" {= "4.11.2+32bit" |
+                     = "4.11.2+afl" |
+                     = "4.11.2+bytecode-only" |
+                     = "4.11.2+default-unsafe-string" |
+                     = "4.11.2+flambda" |
+                     = "4.11.2+flambda+no-flat-float-array" |
+                     = "4.11.2+fp" |
+                     = "4.11.2+fp+flambda" |
+                     = "4.11.2+musl+flambda" |
+                     = "4.11.2+musl+static+flambda" |
+                     = "4.11.2+no-flat-float-array" |
+                     = "4.11.2+spacetime"})
+]
+setenv: CAML_LD_LIBRARY_PATH = "%{lib}%/stublibs"
+conflicts: "relocatable"
+build: [
+  [
+    "./configure"
+    "--prefix=%{prefix}%"
+    "-C"
+    "--with-afl" {ocaml-variants:version = "4.11.2+afl"}
+    "--disable-native-compiler" {ocaml-variants:version = "4.11.2+bytecode-only"}
+    "--disable-force-safe-string" {ocaml-variants:version = "4.11.2+default-unsafe-string"}
+    "DEFAULT_STRING=unsafe" {ocaml-variants:version = "4.11.2+default-unsafe-string"}
+    "--disable-flat-float-array" {ocaml-variants:version = "4.11.2+flambda+no-flat-float-array" |
+                                  ocaml-variants:version = "4.11.2+no-flat-float-array"}
+    "--enable-flambda" {ocaml-variants:version = "4.11.2+flambda" |
+                        ocaml-variants:version = "4.11.2+flambda+no-flat-float-array" |
+                        ocaml-variants:version = "4.11.2+fp+flambda" |
+                        ((ocaml-variants:version = "4.11.2+musl+flambda" |
+                          ocaml-variants:version = "4.11.2+musl+static+flambda") &
+                         (os = "openbsd" | os = "freebsd" | os = "macos" | os = "linux"))}
+    "--enable-frame-pointers" {ocaml-variants:version = "4.11.2+fp" |
+                               ocaml-variants:version = "4.11.2+fp+flambda"}
+    "--enable-spacetime" {ocaml-variants:version = "4.11.2+spacetime"}
+    "CC=cc" {(os = "openbsd" | os = "macos") &
+             (ocaml-base-compiler:installed |
+              !(ocaml-variants:version = "4.11.2+32bit" |
+                ocaml-variants:version = "4.11.2+musl+flambda" |
+                ocaml-variants:version = "4.11.2+musl+static+flambda"))}
+    "ASPP=cc -c" {(os = "openbsd" | os = "macos") &
+                  (ocaml-base-compiler:installed |
+                   !(ocaml-variants:version = "4.11.2+32bit" |
+                     ocaml-variants:version = "4.11.2+musl+flambda" |
+                     ocaml-variants:version = "4.11.2+musl+static+flambda"))}
+    "CC=gcc -m32" {ocaml-variants:version = "4.11.2+32bit" & os = "linux"}
+    "AS=as --32" {ocaml-variants:version = "4.11.2+32bit" & os = "linux"}
+    "ASPP=gcc -m32 -c" {ocaml-variants:version = "4.11.2+32bit" & os = "linux"}
+    "--host=i386-linux" {ocaml-variants:version = "4.11.2+32bit" & os = "linux"}
+    "PARTIALLD=ld -r -melf_i386" {ocaml-variants:version = "4.11.2+32bit" & os = "linux"}
+    "CC=gcc -Wl,-read_only_relocs,suppress -arch i386 -m32" {ocaml-variants:version = "4.11.2+32bit" &
+                                                             (os = "openbsd" | os = "freebsd" | os = "macos")}
+    "AS=as -arch i386" {ocaml-variants:version = "4.11.2+32bit" &
+                        (os = "openbsd" | os = "freebsd" | os = "macos")}
+    "ASPP=gcc -arch i386 -m32 -c" {ocaml-variants:version = "4.11.2+32bit" &
+                                   (os = "openbsd" | os = "freebsd" | os = "macos")}
+    "--host=i386-apple-darwin13.2.0" {ocaml-variants:version = "4.11.2+32bit" &
+                                      (os = "openbsd" | os = "freebsd" | os = "macos")}
+    "CC=musl-gcc -Os" {ocaml-variants:version = "4.11.2+musl+flambda" &
+                       (os = "openbsd" | os = "freebsd" | os = "macos" | os = "linux")}
+    "CC=musl-gcc" {ocaml-variants:version = "4.11.2+musl+static+flambda" & os-distribution != "alpine" &
+                   (os = "openbsd" | os = "freebsd" | os = "macos" | os = "linux")}
+    "CFLAGS=-Os" {ocaml-variants:version = "4.11.2+musl+static+flambda" &
+                  (os = "openbsd" | os = "freebsd" | os = "macos" | os = "linux")}
+    "ASPP=musl-gcc -c" {(ocaml-variants:version = "4.11.2+musl+flambda" |
+                         (ocaml-variants:version = "4.11.2+musl+static+flambda" & os-distribution != "alpine")) &
+                        (os = "openbsd" | os = "freebsd" | os = "macos" | os = "linux")}
+    "LIBS=-static" {ocaml-variants:version = "4.11.2+musl+static+flambda" &
+                    (os = "openbsd" | os = "freebsd" | os = "macos" | os = "linux")}
+  ] {ocaml-base-compiler:installed |
+     # +32bit has only ever been configured for Linux, macOS and the BSDs
+     ocaml-variants:version != "4.11.2+32bit" |
+     os = "openbsd" | os = "freebsd" | os = "macos" | os = "linux"}
+  [make "-j%{jobs}%" "world"]
+  [make "-j%{jobs}%" "world.opt"] {ocaml-base-compiler:installed |
+                                   ocaml-variants:version != "4.11.2+bytecode-only"}
+]
+install: [make "install"]
+url {
+  src: "https://github.com/ocaml/ocaml/archive/4.11.2.tar.gz"
+  checksum: "sha256=044a2a68f6cfa3d2349257770a340ced14c3940fb4d78414dda0e59e4ff0aa09"
+}
+post-messages: [
+  "A failure in the middle of the build may be caused by build parallelism
+   (enabled by default).
+   Please file a bug report at https://github.com/ocaml/opam-repository/issues"
+  {failure & jobs > 1}
+  "You can try installing again including --jobs=1
+   to force a sequential build instead."
+  {failure & jobs > 1 & opam-version >= "2.0.5"}
+]
+patches: ["alt-signal-stack.patch"]
+extra-source "alt-signal-stack.patch" {
+  src: "https://github.com/ocaml/ocaml/commit/dd28ac0cf4365bd0ea1bcc374cbc5e95a6f39bea.patch?full_index=1"
+  checksum: "sha256=e94ff6043dbd47594599a7743b8e97080aef85a1541c5731c04494d19bdabaa7"
+}
+extra-source "ocaml-compiler.install" {
+  src:
+    "https://raw.githubusercontent.com/ocaml/ocaml/8c17fd444391392c5f9801241374d749c080c1a8/ocaml-variants.install"
+  checksum: [
+    "sha256=79f2a1a5044a91350a0eb6ce12e261a72a2855c094c425cddf3860e58c486678"
+    "md5=3e969b841df1f51ca448e6e6295cb451"
+  ]
+}
