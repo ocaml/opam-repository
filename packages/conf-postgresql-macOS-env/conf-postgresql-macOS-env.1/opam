@@ -1,0 +1,22 @@
+opam-version: "2.0"
+maintainer: "opensource@georgebuilds.com"
+authors: "George Fernandez"
+homepage: "https://www.postgresql.org"
+bug-reports: "https://github.com/ocaml/opam-repository/issues"
+license: "ISC"
+build: [
+  "sh"
+  "-exc"
+  "printf 'opam-version: \"2.0\"\\nvariables {\\n  pkg-config-homebrew: \"%s/lib/pkgconfig\"\\n}' \"$(brew --prefix libpq)\" > %{_:name}%.config"
+]
+setenv: [
+  PKG_CONFIG_PATH += "%{_:pkg-config-homebrew}%"
+]
+depexts: ["libpq"] {os = "macos" & os-distribution = "homebrew"}
+synopsis: "Virtual package to set the environment correctly for libpq in Homebrew"
+description: """
+Homebrew's libpq is keg-only, so PKG_CONFIG_PATH must be updated for pkg-config
+to find it. This is a separate package because setenv updates cannot be
+filtered by platform (see also conf-openblas-macOS-env)."""
+flags: conf
+available: os = "macos" & os-distribution = "homebrew"
