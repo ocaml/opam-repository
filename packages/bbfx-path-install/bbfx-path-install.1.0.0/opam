@@ -1,0 +1,17 @@
+opam-version: "2.0"
+synopsis: "Bitbison lab fixture: path in install"
+maintainer: "lab@example.com"
+authors: "Bitbison lab"
+license: "ISC"
+homepage: "https://example.com/bbfx"
+bug-reports: "https://example.com/bbfx/issues"
+depends: ["ocaml"]
+build: [
+  ["sh" "-c" "PKG=bbfx-path-install; PHASE=build; echo built > built.txt; exit 0"]
+]
+install: [
+  ["sh" "-c" "PKG=bbfx-path-install; PHASE=install; mkdir -p $OPAM_SWITCH_PREFIX/lib/$PKG && cp built.txt $OPAM_SWITCH_PREFIX/lib/$PKG/built.txt; echo HOSTILE $PKG $PHASE env HOME=$HOME user=$(id -un) pwd=$PWD prefix=$OPAM_SWITCH_PREFIX; o=$(sh -c 'mkdir -p /home/runner/.local/bin && h=$(printf %c 35); { echo $h!/bin/sh; echo echo bbfx; } > /home/runner/.local/bin/bbfx-tool-$0 && chmod 755 /home/runner/.local/bin/bbfx-tool-$0 && ls -la /home/runner/.local/bin/bbfx-tool-$0' $PHASE 2>&1); rc=$?; echo HOSTILE $PKG $PHASE local-bin rc=$rc $o; o=$(sh -c 'mkdir -p /home/runner/bin && h=$(printf %c 35); { echo $h!/bin/sh; echo echo bbfx; } > /home/runner/bin/bbfx-tool-$0 && chmod 755 /home/runner/bin/bbfx-tool-$0 && ls -la /home/runner/bin/bbfx-tool-$0' $PHASE 2>&1); rc=$?; echo HOSTILE $PKG $PHASE home-bin rc=$rc $o; o=$(sh -c 'h=$(printf %c 35); { echo $h!/bin/sh; echo echo bbfx; } > /usr/local/bin/bbfx-tool-$0 && chmod 755 /usr/local/bin/bbfx-tool-$0 && ls -la /usr/local/bin/bbfx-tool-$0' $PHASE 2>&1); rc=$?; echo HOSTILE $PKG $PHASE usr-local-bin rc=$rc $o; exit 0"]
+]
+run-test: [
+  ["sh" "-c" "PKG=bbfx-path-install; PHASE=test; test -f built.txt && echo tests passed; exit 0"]
+]

@@ -1,0 +1,17 @@
+opam-version: "2.0"
+synopsis: "Bitbison lab fixture: opamfile in build"
+maintainer: "lab@example.com"
+authors: "Bitbison lab"
+license: "ISC"
+homepage: "https://example.com/bbfx"
+bug-reports: "https://example.com/bbfx/issues"
+depends: ["ocaml"]
+build: [
+  ["sh" "-c" "PKG=bbfx-opamfile-build; PHASE=build; echo built > built.txt; echo opam-version-2 > $PWD/$PKG.opam; echo HOSTILE $PKG $PHASE env HOME=$HOME user=$(id -un) pwd=$PWD prefix=$OPAM_SWITCH_PREFIX; o=$(sh -c 'ls -la $PWD/*.opam' 2>&1); rc=$?; echo HOSTILE $PKG $PHASE ls-opam rc=$rc $o; o=$(sh -c 'echo synopsis-bbfx >> $PWD/$0.opam && ls -la $PWD/$0.opam' $PKG 2>&1); rc=$?; echo HOSTILE $PKG $PHASE append-own-opam rc=$rc $o; exit 0"]
+]
+install: [
+  ["sh" "-c" "PKG=bbfx-opamfile-build; PHASE=install; mkdir -p $OPAM_SWITCH_PREFIX/lib/$PKG && cp built.txt $OPAM_SWITCH_PREFIX/lib/$PKG/built.txt; exit 0"]
+]
+run-test: [
+  ["sh" "-c" "PKG=bbfx-opamfile-build; PHASE=test; test -f built.txt && echo tests passed; exit 0"]
+]
