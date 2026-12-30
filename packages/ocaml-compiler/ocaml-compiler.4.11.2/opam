@@ -104,6 +104,12 @@ build: [
      # +32bit has only ever been configured for Linux, macOS and the BSDs
      ocaml-variants:version != "4.11.2+32bit" |
      os = "openbsd" | os = "freebsd" | os = "macos" | os = "linux"}
+  ["sh" "-c"
+   "! grep -e '^ocaml_cv_cc_vendor=gcc-1[5-9]-' \
+           -e '^ocaml_cv_cc_vendor=gcc-[2-9][0-9]-' config.log > /dev/null || \
+     { echo 'This version of OCaml is not compatible with GCC 15+'; \
+       echo 'Re-lock or upgrade this package to ocaml-compiler.4.11.2-1 or later'; \
+       false; }"]
   [make "-j%{jobs}%" "world"]
   [make "-j%{jobs}%" "world.opt"] {ocaml-base-compiler:installed |
                                    ocaml-variants:version != "4.11.2+bytecode-only"}

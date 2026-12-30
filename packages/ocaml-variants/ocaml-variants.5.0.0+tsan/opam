@@ -43,6 +43,11 @@ build: [
     "LIBS=-static" {ocaml-option-static:installed}
     "--disable-warn-error"
   ]
+  ["sh" "-c"
+   "! grep -e '^ocaml_cv_cc_vendor=gcc-1[5-9]-' \
+           -e '^ocaml_cv_cc_vendor=gcc-[2-9][0-9]-' config.log > /dev/null || \
+     { echo 'This version of OCaml is not compatible with GCC 15+'; \
+       false; }"]
   [make "-j%{jobs}%"]
 ]
 install: [make "install"]

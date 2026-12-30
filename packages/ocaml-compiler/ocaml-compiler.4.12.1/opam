@@ -48,6 +48,12 @@ build: [
     "PARTIALLD=ld -r -melf_i386" {ocaml-option-32bit:installed & os="linux"}
     "LIBS=-static" {ocaml-option-static:installed}
   ]
+  ["sh" "-c"
+   "! grep -e '^ocaml_cv_cc_vendor=gcc-1[5-9]-' \
+           -e '^ocaml_cv_cc_vendor=gcc-[2-9][0-9]-' config.log > /dev/null || \
+     { echo 'This version of OCaml is not compatible with GCC 15+'; \
+       echo 'Re-lock or upgrade this package to ocaml-compiler.4.12.1-1 or later'; \
+       false; }"]
   [make "-j%{jobs}%"]
 ]
 install: [make "install"]
