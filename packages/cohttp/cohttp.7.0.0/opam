@@ -1,0 +1,74 @@
+opam-version: "2.0"
+synopsis: "An OCaml library for HTTP clients and servers"
+description: """
+Cohttp provides a portable HTTP parser and a common interface for HTTP
+clients and servers.
+
+Backend packages include cohttp-async, cohttp-eio, cohttp-lwt,
+cohttp-lwt-unix, cohttp-lwt-jsoo and cohttp-mirage.
+
+To use the parser with another backend, implement the `Cohttp.S.IO` module
+type defined in `cohttp/src/s.ml`.
+
+You can activate some runtime debugging by setting `COHTTP_DEBUG` to any
+value, and all requests and responses will be written to stderr.  Further
+debugging of the connection layer can be obtained by setting `CONDUIT_DEBUG`
+to any value.
+"""
+maintainer: ["Anil Madhavapeddy <anil@recoil.org>"]
+authors: [
+  "Anil Madhavapeddy"
+  "Stefano Zacchiroli"
+  "David Sheets"
+  "Thomas Gazagnaire"
+  "David Scott"
+  "Rudi Grinberg"
+  "Andy Ray"
+  "Anurag Soni"
+]
+license: "ISC"
+homepage: "https://github.com/mirage/ocaml-cohttp"
+doc: "https://mirage.github.io/ocaml-cohttp/"
+bug-reports: "https://github.com/mirage/ocaml-cohttp/issues"
+depends: [
+  "dune" {>= "3.23"}
+  "http" {= version}
+  "ocaml" {>= "4.08"}
+  "re" {>= "1.9.0"}
+  "uri" {>= "2.0.0"}
+  "uri-sexp"
+  "logs"
+  "sexplib0"
+  "ppx_sexp_conv" {>= "v0.13.0"}
+  "stringext"
+  "base64" {>= "3.1.0"}
+  "fmt" {with-test}
+  "ipaddr" {>= "5.6.0"}
+  "alcotest" {with-test & >= "1.7.0"}
+  "odoc" {with-doc}
+]
+dev-repo: "git+https://github.com/mirage/ocaml-cohttp.git"
+x-maintenance-intent: ["(latest)"]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@cohttp/runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+url {
+  src:
+    "https://github.com/mirage/ocaml-cohttp/releases/download/v7.0.0/cohttp-7.0.0.tbz"
+  checksum: [
+    "sha256=83e93d449c1df7c479b0fb055254d7011f16ab06f050fed4bfe34fa998de282a"
+    "sha512=3997798bb7d9e6a24d3290feda42a397f106958ba37d16c0411a5c0633cbe3a8491848a7b2afe4c1270d87e55b00f0046f5e4c345b56789c4bc91c7ad9523505"
+  ]
+}
+x-commit-hash: "a1da65dbb08847db4bd817fcad216cd6a59890f0"
