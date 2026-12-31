@@ -1,0 +1,50 @@
+opam-version: "2.0"
+synopsis: "Helper library for gathering system configuration"
+description: """
+dune-configurator is a small library that helps writing OCaml scripts that
+test features available on the system, in order to generate config.h
+files for instance.
+Among other things, dune-configurator allows one to:
+- test if a C program compiles
+- query pkg-config
+- import #define from OCaml header files
+- generate config.h file
+"""
+maintainer: ["Jane Street Group, LLC <opensource@janestreet.com>"]
+authors: ["Jane Street Group, LLC <opensource@janestreet.com>"]
+license: "MIT"
+homepage: "https://github.com/ocaml/dune"
+doc: "https://dune.readthedocs.io/"
+bug-reports: "https://github.com/ocaml/dune/issues"
+depends: [
+  "dune" {>= "3.26"}
+  "ocaml" {>= "4.14"}
+  "base-unix"
+  "csexp" {>= "1.5.0"}
+  "conf-pkg-config" {with-test}
+  "odoc" {with-doc}
+]
+dev-repo: "git+https://github.com/ocaml/dune.git"
+x-maintenance-intent: ["(latest)"]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@doc" {with-doc}
+  ]
+]
+url {
+  src:
+    "https://github.com/ocaml/dune/releases/download/3.26.0_alpha1/dune-3.26.0.alpha1.tbz"
+  checksum: [
+    "sha256=f14b3cea8898850ff46225ad35c1e06c05ce114ed31898b1f0c1029c1b291f11"
+    "sha512=eeb0d637cbdc17e3f5592f89a49aa5437a3f6f452be9dbef2317e3c46bfb835eb7fbd446158fa01c8e19ea92e6b01401b280ea323ad5e6fcbdd279ce070b371b"
+  ]
+}
+x-commit-hash: "e3aa7c43951dcac58cee8b4d17a22441edb03cc6"
