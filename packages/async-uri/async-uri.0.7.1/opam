@@ -1,0 +1,56 @@
+opam-version: "2.0"
+synopsis: "Open Async (TLS) TCP connections with Uri.t"
+description: """
+Simple wrapper to the Async's Tcp module to
+open connections from URLs. If the URL scheme is detected to require
+TLS, TLS will be used."""
+maintainer: ["Vincent Bernardoff <vb@luminar.eu.org>"]
+authors: ["Vincent Bernardoff <vb@luminar.eu.org>"]
+license: "ISC"
+tags: ["async" "uri" "tls" "ssl"]
+homepage: "https://github.com/vbmithr/async-uri"
+doc: "https://vbmithr.github.io/async-uri"
+bug-reports: "https://github.com/vbmithr/async-uri/issues"
+depends: [
+  "ocaml"
+  "dune" {>= "3.18"}
+  "logs"
+  "ppx_jane"
+  "uri"
+  "uri-sexp"
+  "core" {>= "v0.17"}
+  "core_unix" {>= "v0.17"}
+  "async" {>= "v0.17"}
+  "conf-pkg-config"
+  "conf-libssl"
+  "alcotest" {with-test}
+  "alcotest-async" {with-test}
+  "conf-openssl" {with-test}
+  "odoc" {with-doc}
+]
+dev-repo: "git+https://github.com/vbmithr/async-uri.git"
+x-maintenance-intent: ["(latest)"]
+# opam's macOS build sandbox does not let the tests open local servers.
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test & os != "macos"}
+    "@doc" {with-doc}
+  ]
+]
+url {
+  src:
+    "https://github.com/vbmithr/async-uri/releases/download/0.7.1/async-uri-0.7.1.tbz"
+  checksum: [
+    "sha256=0678c2a67be5b2cb4e158e562da9894e38f074239709c286a62e0ccbe5e3c825"
+    "sha512=90204eaf84e9617a2bfdede38e0b3e583fa470be809ba1d82c89bad5d869de399a50132676ad99cccdf6c5c1bd9b20107580d233e7deec01aa5d79224c1c4a70"
+  ]
+}
+x-commit-hash: "9e58f52f29501099a5306dcc939603d48ffd3a75"
