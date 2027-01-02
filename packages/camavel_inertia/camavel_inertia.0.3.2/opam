@@ -1,0 +1,51 @@
+opam-version: "2.0"
+synopsis:
+  "Inertia v3 server wire protocol and Vite manifest resolver for Camavel"
+description:
+  "An MIT-licensed, Laravel-inspired full-stack web framework for OCaml (Inertia v3 wire adapter)."
+maintainer: ["opensource@georgebuilds.com"]
+authors: ["George Fernandez and contributors"]
+license: "MIT"
+tags: ["web" "http" "eio" "inertia" "htmx" "sql"]
+homepage: "https://georgebuilds.github.io/camavel/"
+doc: "https://georgebuilds.github.io/camavel/"
+bug-reports: "https://github.com/georgebuilds/camavel/issues"
+depends: [
+  "ocaml" {>= "5.5.0"}
+  "dune" {>= "3.25"}
+  "camavel_shared" {= version}
+  "camavel_http" {= version}
+  "camavel_html" {= version}
+  "eio" {>= "1.6"}
+  "uri" {>= "4.4.0"}
+  "yojson" {>= "2.2.0"}
+  "digestif" {>= "1.2.0"}
+  "eio_main" {with-test & >= "1.6"}
+  "alcotest" {with-test & >= "1.8.0"}
+  "qcheck-core" {with-test & >= "0.27"}
+  "odoc" {with-doc & >= "3.0.0"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test & os != "macos"}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/georgebuilds/camavel.git"
+x-maintenance-intent: ["(latest)"]
+available: os != "win32"
+url {
+  src: "https://github.com/georgebuilds/camavel/releases/download/v0.3.2/camavel-0.3.2.tar.gz"
+  checksum: [
+    "sha256=6771e4e64291aa691550e7bd3af55ad9d43ff255ab7eacc8934ab8e98fbbb384"
+    "sha512=f11ff5107e53c12c48a184c3cad4bad37dfd94e7bb5a01f03d3b23c4f29593b76c992ce79c8f420221526658f165c80ed3c07f3d4f4fd97717fa220dad7e0ea7"
+  ]
+}
