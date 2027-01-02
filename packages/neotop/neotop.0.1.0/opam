@@ -1,0 +1,42 @@
+opam-version: "2.0"
+synopsis: "A modern toplevel for OCaml"
+description:
+  "A toplevel for OCaml 5 with a proper line editor, a command line for scripts and coding agents, and an nREPL server for editors."
+maintainer: ["Bozhidar Batsov <bozhidar@batsov.dev>"]
+authors: ["Bozhidar Batsov <bozhidar@batsov.dev>"]
+license: "MIT"
+homepage: "https://github.com/bbatsov/neotop"
+doc: "https://bbatsov.github.io/neotop/"
+bug-reports: "https://github.com/bbatsov/neotop/issues"
+depends: [
+  "dune" {>= "3.8"}
+  "ocaml" {>= "5.4"}
+  "ocamlfind"
+  "odoc" {with-doc}
+]
+dev-repo: "git+https://github.com/bbatsov/neotop.git"
+available: os != "win32"
+# The tests start servers, and opam's sandbox on macOS lets nothing listen.
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test & os != "macos"}
+    "@doc" {with-doc}
+  ]
+]
+url {
+  src:
+    "https://github.com/bbatsov/neotop/releases/download/v0.1.0/neotop-0.1.0.tbz"
+  checksum: [
+    "sha256=81fe1bf13986279ffbd5bd0f83a034aea7f3a0f48ac10a416e8af192cb1211d2"
+    "sha512=fc066a4d6f9f0f8b7153401bb801ed463564da5ba49673728b0c902ede45e4656326df9f26108a85cda97ffb54902a5603d4a31f97b9102882b8ef0d1777938c"
+  ]
+}
+x-commit-hash: "56b339194bfd985049676ea659c6bf9f74453d78"
