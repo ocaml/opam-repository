@@ -1,0 +1,55 @@
+opam-version: "2.0"
+synopsis: "Open Async (TLS) TCP connections with Uri.t"
+description: """
+Simple wrapper to the Async's Tcp module to
+open connections from URLs. If the URL scheme is detected to require
+TLS, TLS will be used."""
+maintainer: ["Vincent Bernardoff <vb@luminar.eu.org>"]
+authors: ["Vincent Bernardoff <vb@luminar.eu.org>"]
+license: "ISC"
+tags: ["async" "uri" "tls" "ssl"]
+homepage: "https://github.com/vbmithr/async-uri"
+doc: "https://vbmithr.github.io/async-uri"
+bug-reports: "https://github.com/vbmithr/async-uri/issues"
+depends: [
+  "ocaml"
+  "dune" {>= "3.18"}
+  "logs"
+  "ppx_jane"
+  "uri"
+  "uri-sexp"
+  "core" {>= "v0.17"}
+  "core_unix" {>= "v0.17"}
+  "async" {>= "v0.17"}
+  "conf-pkg-config"
+  "conf-libssl"
+  "alcotest" {with-test}
+  "alcotest-async" {with-test}
+  "conf-openssl" {with-test}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/vbmithr/async-uri.git"
+x-maintenance-intent: ["(latest)"]
+url {
+  src:
+    "https://github.com/vbmithr/async-uri/releases/download/0.7.0/async-uri-0.7.0.tbz"
+  checksum: [
+    "sha256=8628f8c66d50471198c1a6fe8b7383566cd7f59a3118b77640114876c37f53dd"
+    "sha512=bed2199cb0ec997f44355a5bb30849309a11c203c12a2044bf6b389eb9ac4f199a6335f084e24290af9cb2641988411f21fa33410da5ed786dfcf70e66bca731"
+  ]
+}
+x-commit-hash: "8d6678ff15807567c540d68cc23751adeeec47eb"
