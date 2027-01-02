@@ -32,6 +32,11 @@ build: [
     {os != "openbsd" & os != "macos"}
   ["./configure" "-prefix" "%{prefix}%" "CC=cc" "ASPP=cc -c"]
     {os = "openbsd" | os = "macos"}
+  ["sh" "-c"
+   "! grep -e '^ocaml_cv_cc_vendor=gcc-1[5-9]-' \
+           -e '^ocaml_cv_cc_vendor=gcc-[2-9][0-9]-' config.log > /dev/null || \
+     { echo 'This version of OCaml is not compatible with GCC 15+'; \
+       false; }"]
   [make "world.opt"]
   [make "-C" "ber-metaocaml-111" "all"]
 ]
